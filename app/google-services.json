@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "1014104567202",
+    "project_id": "cellucity-28699",
+    "storage_bucket": "cellucity-28699.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1014104567202:android:95de3c31add1fe785f56fb",
+        "android_client_info": {
+          "package_name": "com.b4itravel.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1014104567202-t2u0v5p85cgd16674cp2e33k3vjlegeh.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.b4itravel.app",
+            "certificate_hash": "84f7a8136646ad6fc916b3b7c207ee9dbe4fcd7b"
+          }
+        },
+        {
+          "client_id": "1014104567202-n2of7to7752opfc2epm9bv6ursmrnt1j.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDzECCi-TUgWx_Om4zlLWgQs5zNRRKPQxE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1014104567202-n2of7to7752opfc2epm9bv6ursmrnt1j.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1014104567202-phn4jp5keo3e0a4q0vfim6fhls6khhqo.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.b4itravel.app"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/crMain"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <com.google.android.material.appbar.AppBarLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:theme="@style/AppTheme.AppBarOverlay"
+            app:elevation="0dp">
+
+            <include layout="@layout/toolbar" />
+
+
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:overScrollMode="never">
+
+            <LinearLayout
+                android:id="@+id/llMain"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginHorizontal="@dimen/_7sdp"
+                android:padding="@dimen/_5sdp"
+                android:orientation="vertical">
+
+                <com.b4itravel.app.customview.textview.TextViewMedium
+                    android:id="@+id/tvActivityTitle"
+                    style="@style/txt_black_medium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/_8sdp"
+                    android:layout_marginBottom="@dimen/_10sdp"
+                    android:gravity="start"
+                    android:text="@string/add_billing_address"
+                    android:textAlignment="viewStart"
+                    android:textDirection="locale" />
+
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="end"
+                    android:layout_marginHorizontal="@dimen/_2sdp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:layout_marginBottom="@dimen/_5sdp"
+                    app:cardCornerRadius="@dimen/value_40"
+                    app:cardElevation="@dimen/_1sdp">
+
+                    <com.b4itravel.app.customview.edittext.EditTextRegular
+                        android:id="@+id/etFirstName"
+                        style="@style/txt_gray_medium"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_26sdp"
+                        android:layout_marginStart="@dimen/_10sdp"
+                        android:layout_marginTop="@dimen/_7sdp"
+                        android:layout_marginEnd="@dimen/_10sdp"
+                        android:layout_marginBottom="@dimen/_6sdp"
+                        android:background="@android:color/transparent"
+                        android:gravity="center|start"
+                        android:hint="@string/first_name"
+                        android:paddingHorizontal="@dimen/_3sdp"
+                        android:singleLine="true"
+                        android:textAlignment="viewStart"
+                        android:textColor="@color/black"
+                        android:textDirection="locale" />
+
+
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="end"
+                    android:layout_marginHorizontal="@dimen/_2sdp"
+                    android:layout_marginTop="@dimen/_7sdp"
+                    android:layout_marginBottom="@dimen/_7sdp"
+                    app:cardCornerRadius="@dimen/value_40"
+                    app:cardElevation="@dimen/_1sdp">
+
+                    <com.b4itravel.app.customview.edittext.EditTextRegular
+                        android:id="@+id/etLastName"
+                        style="@style/txt_gray_medium"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_26sdp"
+                        android:layout_marginStart="@dimen/_10sdp"
+                        android:layout_marginTop="@dimen/_7sdp"
+                        android:layout_marginEnd="@dimen/_10sdp"
+                        android:layout_marginBottom="@dimen/_6sdp"
+                        android:background="@android:color/transparent"
+                        android:gravity="start|center"
+                        android:hint="@string/last_name"
+                        android:paddingHorizontal="@dimen/_3sdp"
+                        android:singleLine="true"
+                        android:textAlignment="viewStart"
+                        android:textColor="@color/black"
+                        android:textDirection="locale" />
+
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="end"
+                    android:layout_marginHorizontal="@dimen/_2sdp"
+                    android:layout_marginTop="@dimen/_7sdp"
+                    android:layout_marginBottom="@dimen/_7sdp"
+                    app:cardCornerRadius="@dimen/value_40"
+                    app:cardElevation="@dimen/_1sdp">
+
+                    <com.b4itravel.app.customview.edittext.EditTextRegular
+                        android:id="@+id/etPincode"
+                        style="@style/txt_gray_medium"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_26sdp"
+                        android:layout_marginStart="@dimen/_10sdp"
+                        android:layout_marginTop="@dimen/_7sdp"
+                        android:layout_marginEnd="@dimen/_10sdp"
+                        android:layout_marginBottom="@dimen/_6sdp"
+                        android:background="@android:color/transparent"
+                        android:gravity="start|center"
+                        android:hint="@string/pincode"
+                        android:inputType="number"
+                        android:paddingHorizontal="@dimen/_3sdp"
+                        android:singleLine="true"
+                        android:textAlignment="viewStart"
+                        android:textColor="@color/black"
+                        android:textDirection="locale" />
+
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="end"
+                    android:layout_marginHorizontal="@dimen/_2sdp"
+                    android:layout_marginTop="@dimen/_7sdp"
+                    android:layout_marginBottom="@dimen/_7sdp"
+                    app:cardCornerRadius="@dimen/value_40"
+                    app:cardElevation="@dimen/_1sdp">
+
+                    <com.b4itravel.app.customview.edittext.EditTextRegular
+                        android:id="@+id/etAddress1"
+                        style="@style/txt_gray_medium"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_10sdp"
+                        android:layout_marginTop="@dimen/_7sdp"
+                        android:minHeight="@dimen/_26sdp"
+                        android:layout_marginEnd="@dimen/_10sdp"
+                        android:layout_marginBottom="@dimen/_6sdp"
+                        android:background="@android:color/transparent"
+                        android:gravity="start|center"
+                        android:hint="@string/address1"
+                        android:paddingHorizontal="@dimen/_3sdp"
+                        android:textAlignment="viewStart"
+                        android:textColor="@color/black"
+                        android:textDirection="locale" />
+
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="end"
+                    android:layout_marginHorizontal="@dimen/_2sdp"
+                    android:layout_marginTop="@dimen/_7sdp"
+                    android:layout_marginBottom="@dimen/_7sdp"
+                    app:cardCornerRadius="@dimen/value_40"
+                    app:cardElevation="@dimen/_1sdp">
+
+                    <com.b4itravel.app.customview.edittext.EditTextRegular
+                        android:id="@+id/etAddress2"
+                        style="@style/txt_gray_medium"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_26sdp"
+                        android:layout_marginStart="@dimen/_10sdp"
+                        android:layout_marginTop="@dimen/_7sdp"
+                        android:layout_marginEnd="@dimen/_10sdp"
+                        android:layout_marginBottom="@dimen/_6sdp"
+                        android:background="@android:color/transparent"
+                        android:gravity="start|center"
+                        android:hint="@string/address2"
+                        android:paddingHorizontal="@dimen/_3sdp"
+                        android:textAlignment="viewStart"
+                        android:textColor="@color/black"
+                        android:textDirection="locale" />
+
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="end"
+                    android:layout_marginHorizontal="@dimen/_2sdp"
+                    android:layout_marginTop="@dimen/_7sdp"
+                    android:layout_marginBottom="@dimen/_7sdp"
+                    app:cardCornerRadius="@dimen/value_40"
+                    app:cardElevation="@dimen/_1sdp">
+
+                    <com.b4itravel.app.customview.edittext.EditTextRegular
+                        android:id="@+id/etCity"
+                        style="@style/txt_gray_medium"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_26sdp"
+                        android:layout_marginStart="@dimen/_10sdp"
+                        android:layout_marginTop="@dimen/_7sdp"
+                        android:layout_marginEnd="@dimen/_10sdp"
+                        android:layout_marginBottom="@dimen/_6sdp"
+                        android:background="@android:color/transparent"
+                        android:gravity="start|center"
+                        android:hint="@string/city"
+                        android:paddingHorizontal="@dimen/_3sdp"
+                        android:singleLine="true"
+                        android:textAlignment="viewStart"
+                        android:textColor="@color/black"
+                        android:textDirection="locale" />
+
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="end"
+                    android:layout_marginHorizontal="@dimen/_2sdp"
+                    android:layout_marginTop="@dimen/_7sdp"
+                    android:layout_marginBottom="@dimen/_7sdp"
+                    app:cardCornerRadius="@dimen/value_40"
+                    app:cardElevation="@dimen/_1sdp">
+
+                    <com.b4itravel.app.customview.edittext.EditTextRegular
+                        android:id="@+id/etCompany"
+                        style="@style/txt_gray_medium"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_26sdp"
+                        android:layout_marginStart="@dimen/_10sdp"
+                        android:layout_marginTop="@dimen/_7sdp"
+                        android:layout_marginEnd="@dimen/_10sdp"
+                        android:layout_marginBottom="@dimen/_6sdp"
+                        android:background="@android:color/transparent"
+                        android:gravity="start|center"
+                        android:hint="@string/company"
+                        android:paddingHorizontal="@dimen/_3sdp"
+                        android:singleLine="true"
+                        android:textAlignment="viewStart"
+                        android:textColor="@color/black"
+                        android:textDirection="locale" />
+
+                </androidx.cardview.widget.CardView>
+
+                <LinearLayout
+                    android:id="@+id/tilPhone"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_7sdp"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/_2sdp">
+
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="end"
+                        android:layout_marginHorizontal="@dimen/_2sdp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:layout_marginBottom="@dimen/_7sdp"
+                        app:cardCornerRadius="@dimen/value_40"
+                        app:cardElevation="@dimen/_1sdp">
+
+                        <com.b4itravel.app.customview.edittext.EditTextRegular
+                            android:id="@+id/etPhoneNumber"
+                            style="@style/txt_gray_medium"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/_26sdp"
+                            android:layout_marginStart="@dimen/_10sdp"
+                            android:layout_marginTop="@dimen/_7sdp"
+                            android:layout_marginEnd="@dimen/_10sdp"
+                            android:layout_marginBottom="@dimen/_6sdp"
+                            android:background="@android:color/transparent"
+                            android:gravity="start|center"
+                            android:hint="@string/phone_number"
+                            android:inputType="number"
+                            android:singleLine="true"
+                            android:textAlignment="viewStart"
+                            android:textColor="@color/black"
+                            android:textDirection="locale" />
+
+                    </androidx.cardview.widget.CardView>
+
+                </LinearLayout>
+
+                <!--lower buttons-->
+                <LinearLayout
+                    android:id="@+id/llButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/value_5"
+                    android:layout_marginBottom="@dimen/value_5"
+                    android:orientation="horizontal"
+                    android:paddingVertical="@dimen/_6sdp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:paddingVertical="@dimen/_5sdp">
+
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="end"
+                            android:layout_marginHorizontal="@dimen/_2sdp"
+                            android:layout_marginTop="@dimen/_10sdp"
+                            android:layout_marginBottom="@dimen/_7sdp"
+                            app:cardCornerRadius="@dimen/value_40"
+                            app:cardElevation="@dimen/_3sdp">
+
+                        <com.b4itravel.app.customview.textview.TextViewRegular
+                            android:id="@+id/tvCancel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="@dimen/_32sdp"
+                            android:layout_gravity="start"
+                            android:background="@drawable/gray_round_button"
+                            android:gravity="center"
+                            android:paddingHorizontal="40dp"
+                            android:paddingVertical="@dimen/_8sdp"
+                            android:text="@string/cancel"
+                            android:textColor="@color/white" />
+                        </androidx.cardview.widget.CardView>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="end"
+                        android:paddingVertical="@dimen/_5sdp">
+
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="end"
+                            android:layout_marginHorizontal="@dimen/_2sdp"
+                            android:layout_marginTop="@dimen/_10sdp"
+                            android:layout_marginBottom="@dimen/_7sdp"
+                            app:cardCornerRadius="@dimen/value_40"
+                            app:cardElevation="@dimen/_3sdp">
+
+                        <com.b4itravel.app.customview.textview.TextViewRegular
+                            android:id="@+id/tvSave"
+                            android:layout_width="wrap_content"
+                            android:layout_height="@dimen/_32sdp"
+                            android:background="@drawable/gray_round_button"
+                            android:gravity="center"
+                            android:paddingHorizontal="@dimen/_30sdp"
+                            android:paddingVertical="@dimen/_8sdp"
+                            android:text="@string/save"
+                            android:textColor="@color/white" />
+                        </androidx.cardview.widget.CardView>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+
+        </androidx.core.widget.NestedScrollView>
+
+    </LinearLayout>
+    <!--  <include layout="@layout/layout_whatsapp"/>-->
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".activity.DeleteAccountActivity"
+    android:orientation="vertical">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <com.google.android.material.appbar.AppBarLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:theme="@style/AppTheme.AppBarOverlay"
+            app:elevation="0dp">
+
+            <include layout="@layout/toolbar" />
+
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <com.b4itravel.app.customview.textview.TextViewBold
+            android:id="@+id/tvDeleleteAccount"
+            style="@style/txt_black_big"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:drawablePadding="@dimen/value_10"
+            android:gravity="start"
+            android:padding="@dimen/_8sdp"
+            android:layout_margin="@dimen/_10sdp"
+            android:text="@string/delete_account"
+            android:textAlignment="viewStart"
+            android:textDirection="locale" />
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:layout_marginHorizontal="@dimen/_15sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginBottom="@dimen/_7sdp"
+            app:cardCornerRadius="@dimen/value_40"
+            app:cardElevation="@dimen/_3sdp">
+
+            <com.b4itravel.app.customview.edittext.EditTextRegular
+                android:id="@+id/etEmail"
+                style="@style/txt_gray_medium"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_30sdp"
+                android:background="@android:color/transparent"
+                android:drawablePadding="@dimen/font_10"
+                android:gravity="start|center"
+                android:hint="@string/email_id"
+                android:layout_marginStart="@dimen/_7sdp"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:layout_marginEnd="@dimen/_10sdp"
+                android:layout_marginBottom="@dimen/_5sdp"
+                android:inputType="textEmailAddress"
+                android:padding="@dimen/_5sdp"
+                android:paddingStart="@dimen/_10sdp"
+                android:paddingEnd="0dp"
+                android:singleLine="true"
+                android:textAlignment="viewStart"
+                android:textColor="@color/black"
+                android:textDirection="locale"
+                app:drawableStartCompat="@drawable/ic_mail" />
+
+        </androidx.cardview.widget.CardView>
+
+
+        <com.b4itravel.app.customview.textview.TextViewBold
+            android:id="@+id/tvDelete"
+            style="@style/txt_white_medium"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:layout_marginHorizontal="@dimen/_15sdp"
+            android:layout_marginVertical="@dimen/_10sdp"
+            android:background="@drawable/primary_round_button"
+            android:gravity="center"
+            android:paddingLeft="@dimen/_31sdp"
+            android:paddingTop="@dimen/_9sdp"
+            android:paddingRight="@dimen/_31sdp"
+            android:paddingBottom="@dimen/_9sdp"
+            android:text="@string/delete"
+            android:textStyle="bold" />
+
+
+    </LinearLayout>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</LinearLayout>

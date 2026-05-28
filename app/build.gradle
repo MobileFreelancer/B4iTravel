@@ -1,0 +1,125 @@
+apply plugin: 'com.android.application'
+apply plugin: 'com.google.firebase.crashlytics'
+
+android {
+    namespace "com.b4itravel.app"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.b4itravel.app"
+        minSdkVersion 21
+        targetSdkVersion 35
+        versionCode 38
+        versionName "12.7"
+        multiDexEnabled true
+        vectorDrawables.useSupportLibrary = true
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        manifestPlaceholders = [onesignal_app_id               : "cf959cf2-d96d-47cb-96f4-ed05da36583c",
+                                onesignal_google_project_number: "REMOTE"]
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            manifestPlaceholders = [firebaseAnalyticsDebuggable: "true"]
+        }
+    }
+    lintOptions {
+        checkReleaseBuilds false
+    }
+    buildFeatures {
+        viewBinding true
+    }
+    buildFeatures {
+        buildConfig true
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    useLibrary 'org.apache.http.legacy'
+}
+
+
+configurations {
+    all {
+        exclude module: 'httpclient'
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    //noinspection GradleDynamicVersion,GradleCompatible
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    //noinspection GradleDynamicVersion
+    implementation 'com.google.android.material:material:1.0.0'
+    //noinspection GradleDynamicVersion
+    implementation 'androidx.legacy:legacy-support-v4:1.0.0'
+    //noinspection GradleDynamicVersion
+    implementation 'androidx.recyclerview:recyclerview:1.1.0'
+
+    //material for text input layout
+    implementation 'com.google.android.material:material:1.9.0-alpha01'
+
+    implementation 'androidx.constraintlayout:constraintlayout:2.0.4'
+    implementation 'com.iarcuschin:simpleratingbar:0.1.5'
+    implementation 'de.hdodenhof:circleimageview:3.1.0'
+    implementation 'com.google.code.gson:gson:2.10.1'
+    implementation 'com.squareup.picasso:picasso:2.71828'
+    implementation 'com.pnikosis:materialish-progress:1.7'
+    implementation 'org.scribe:scribe:1.3.7'
+    implementation 'com.github.bumptech.glide:glide:4.11.0'
+
+    implementation "com.airbnb.android:lottie:3.7.0"
+    implementation 'com.google.android.gms:play-services-auth:20.7.0'
+    implementation 'com.google.android.gms:play-services-location:21.0.1'
+    implementation 'com.google.android.gms:play-services-maps:18.2.0'
+    implementation 'com.google.firebase:firebase-dynamic-links:19.1.1'
+    implementation 'com.google.firebase:firebase-appindexing:19.2.0'
+    implementation 'com.google.firebase:firebase-auth:20.0.2'
+    implementation 'com.google.firebase:firebase-crashlytics'
+    //analyticcs
+    implementation 'com.google.firebase:firebase-analytics:21.3.0'
+
+
+    implementation 'io.michaelrocks:libphonenumber-android:8.12.48'
+
+
+    implementation 'androidx.multidex:multidex:2.0.1'
+//    implementation 'org.sufficientlysecure:html-textview:3.6'
+    implementation 'com.github.YuanWenHai:html-textview:1.6'
+
+    implementation platform('com.google.firebase:firebase-bom:32.7.0')
+
+    implementation 'com.google.firebase:firebase-messaging:23.4.1'
+    implementation 'com.onesignal:OneSignal:4.8.6'
+    implementation 'com.pixplicity.easyprefs:EasyPrefs:1.10.0'
+
+    // Facebook
+/*
+    implementation 'com.facebook.android:facebook-android-sdk:16.3.0'
+*/
+
+   implementation 'com.facebook.shimmer:shimmer:0.1.0@aar'
+    implementation 'com.github.joielechong:countrycodepicker:2.2.0'
+    implementation 'com.intuit.sdp:sdp-android:1.0.6'
+
+    //Use For different resolutions screen
+    implementation 'com.intuit.sdp:sdp-android:1.0.6'
+    // implementation project(':ciyalibrary')
+    implementation files('libs/full.jar')
+
+    // Browser
+    implementation "androidx.browser:browser:1.7.0"
+
+    implementation 'org.jsoup:jsoup:1.13.1'
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:1.2.41"
+    implementation 'androidx.multidex:multidex:2.0.1'
+    implementation 'com.daimajia.androidanimations:library:2.4@aar'
+//    androidTestImplementation 'androidx.test:core:1.1.0'
+//    androidTestImplementation 'androidx.test.ext:junit:1.1.0'
+}
+apply plugin: 'com.google.gms.google-services'
