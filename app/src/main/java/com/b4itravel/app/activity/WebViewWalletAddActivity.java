@@ -4,11 +4,13 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
+import android.os.Build;
 import android.os.Bundle;
 import android.text.format.DateUtils;
 import android.util.Log;
 import android.view.View;
 import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
@@ -23,7 +25,6 @@ import org.json.JSONObject;
 import java.io.File;
 import java.util.Date;
 
-
 public class WebViewWalletAddActivity extends BaseActivity {
 
     private String webData, webTitle;
@@ -33,6 +34,7 @@ public class WebViewWalletAddActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
         clearCache(this, 1);
 
         binding = ActivityWebviewWalletAddBinding.inflate(getLayoutInflater());
@@ -44,109 +46,138 @@ public class WebViewWalletAddActivity extends BaseActivity {
         getIntentData();
         setScreenLayoutDirection();
         showProgress("");
-        binding.webview.getSettings().setLoadsImagesAutomatically(true);
-        binding.webview.getSettings().setJavaScriptEnabled(true);
-        binding.webview.getSettings().setDomStorageEnabled(true);
-        binding.webview.setWebViewClient(new WebViewClient());
-        binding.webview.setWebChromeClient(new WebChromeClient());
-        binding.webview.setScrollBarStyle(View.SCROLLBARS_INSIDE_OVERLAY);
-        binding.webview.setWebViewClient(new myWebClient());
+
+        // ✅ MUST be FIRST (before any load)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
+            WebView.setWebContentsDebuggingEnabled(true);
+        }
+
+        configureWebView();
+
         try {
             JSONObject jsonObject = new JSONObject();
+
             String customerId = getPreferences().getString(RequestParamUtils.ID, "");
             jsonObject.put(RequestParamUtils.user_id, customerId);
+
             if (Constant.IS_WPML_ACTIVE) {
                 if (getPreferences().getString(RequestParamUtils.LANGUAGE, "").isEmpty()) {
                     if (!getPreferences().getString(RequestParamUtils.DEFAULTLANGUAGE, "").isEmpty()) {
-                        jsonObject.put(RequestParamUtils.Languages, getPreferences().getString(RequestParamUtils.DEFAULTLANGUAGE, ""));
+                        jsonObject.put(
+                                RequestParamUtils.Languages,
+                                getPreferences().getString(RequestParamUtils.DEFAULTLANGUAGE, "")
+                        );
                     }
                 } else {
-                    jsonObject.put(RequestParamUtils.Languages, getPreferences().getString(RequestParamUtils.LANGUAGE, ""));
+                    jsonObject.put(
+                            RequestParamUtils.Languages,
+                            getPreferences().getString(RequestParamUtils.LANGUAGE, "")
+                    );
                 }
             }
-            Log.e("jsonObject ", jsonObject.toString());
+
+            Log.e("jsonObject", jsonObject.toString());
+
             String postData = jsonObject.toString();
+
+            // ✅ POST request (IMPORTANT: must not be interrupted)
             binding.webview.postUrl(webData, postData.getBytes());
+
         } catch (Exception e) {
-            Log.e("error", e.getMessage());
+            Log.e("error", String.valueOf(e.getMessage()));
         }
+    }
+
+    private void configureWebView() {
+
+        binding.webview.getSettings().setJavaScriptEnabled(true);
+        binding.webview.getSettings().setDomStorageEnabled(true);
+        binding.webview.getSettings().setLoadsImagesAutomatically(true);
+
+        // 🔥 Important for Stripe / reCAPTCHA / WooCommerce sessions
+        binding.webview.getSettings().setDatabaseEnabled(true);
+        binding.webview.getSettings().setAllowFileAccess(true);
+        binding.webview.getSettings().setAllowContentAccess(true);
+
+        // Optional but improves modern checkout compatibility
+        binding.webview.getSettings().setMixedContentMode(
+                android.webkit.WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
+        );
+
+        binding.webview.setScrollBarStyle(View.SCROLLBARS_INSIDE_OVERLAY);
+
+        // ❌ DO NOT set multiple WebViewClients (you were doing this before)
+        binding.webview.setWebChromeClient(new WebChromeClient());
+        binding.webview.setWebViewClient(new myWebClient());
     }
 
     private void getIntentData() {
         Intent intent = getIntent();
         if (intent.hasExtra(RequestParamUtils.TRANSECTION_URL)) {
             webData = intent.getStringExtra(RequestParamUtils.TRANSECTION_URL);
-            Log.e("Logged URL ==>", webData + "");
+            Log.e("Logged URL", webData);
             settvTitle(getResources().getString(R.string.addtransection));
         } else {
             webData = "";
         }
     }
 
-    //Custom WebViewClient
+    // ===================== FIXED WEBVIEW CLIENT =====================
     public class myWebClient extends WebViewClient {
+
         @Override
         public void onPageStarted(WebView view, String url, Bitmap favicon) {
-            // TODO Auto-generated method stub
             super.onPageStarted(view, url, favicon);
-            Log.e("Responce", "----------------" + url);
-            String text = "";
 
-            String[] separated = url.split("\\?");
-            String checkUrl = separated[0]; // this will contain "Fruit"
-            for (int i = 0; i < Constant.CheckoutURL.size(); i++) {
-                String value = Constant.CheckoutURL.get(i);
-                if ((value.charAt(0) + "").contains("/")) {
-                    Log.e(TAG, "fullURL: " + value);
-                    StringBuilder sb = new StringBuilder(value);
-                    sb.deleteCharAt(0);
-                    value = sb.toString();
-                    Log.e(TAG, "Deleted url      : " + value);
-                }
-                if ((value.charAt(value.length() - 1) + "").contains("/")) {
-                    StringBuilder sb = new StringBuilder(value);
-                    sb.deleteCharAt(value.length() - 1);
-                    value = sb.toString();
-                }
-                if (!value.equals("")) {
-                    if (checkUrl.contains(value)) {
-                        //text = Constant.CheckoutURL.get(i);
-                        text = value;
+            Log.e("PageStarted", url);
+
+            try {
+                String checkUrl = url.split("\\?")[0];
+
+                for (String value : Constant.CheckoutURL) {
+
+                    if (value == null) continue;
+
+                    value = value.replaceAll("^/|/$", "");
+
+                    if (!value.isEmpty() && checkUrl.contains(value)) {
+
+                        SharedPreferences.Editor pre = getPreferences().edit();
+                        pre.putString(RequestParamUtils.ABANDONED, "");
+                        pre.putString(RequestParamUtils.ABANDONEDTIME, "");
+                        pre.apply();
+
+                        Intent intent = new Intent(WebViewWalletAddActivity.this, ThankYouActivity.class);
+                        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                        startActivity(intent);
+
+                        binding.webview.clearCache(true);
+                        binding.webview.clearHistory();
                         break;
                     }
                 }
-            }
-            Log.e(TAG, "shouldOverrideUrlLoading: " + text);
-            if (!text.isEmpty() && checkUrl.contains(text)) {
-//                    List<Cart> cartList = databaseHelper.getFromCart(buyNow);
-//                    for (int i = 0; i < cartList.size(); i++) {
-//                        String product = cartList.get(i).getProduct();
-//
-//                        CategoryList categoryListRider = new Gson().fromJson(product, new TypeToken<CategoryList>() {
-//                        }.getType());
-//                        logPurchasedEvent(cartList.get(i).getQuantity(), categoryListRider.name, cartList.get(i).getProductid(), Constant.CURRENCYCODE, Double.parseDouble(categoryListRider.price));
-//                    }
-                SharedPreferences.Editor pre = getPreferences().edit();
-                pre.putString(RequestParamUtils.ABANDONED, "");
-                pre.putString(RequestParamUtils.ABANDONEDTIME, "");
-                pre.apply();
-                Intent intent = new Intent(WebViewWalletAddActivity.this, ThankYouActivity.class);
-                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                startActivity(intent);
-                binding.webview.clearCache(true);
-                binding.webview.clearHistory();
-//                    isfirstLoad = false;
-//                } else {
-//                    Log.e("Else Condition ", "Called");
-//                }
+
+            } catch (Exception e) {
+                Log.e(TAG, "onPageStarted error: " + e.getMessage());
             }
         }
 
+        // ✅ FIX #1: DO NOT override POST / Stripe / internal redirects
         @Override
         public boolean shouldOverrideUrlLoading(WebView view, String url) {
-            // TODO Auto-generated method stub
-            view.loadUrl(url);
-            return true;
+            return false;
+        }
+
+        // Android 7+ safe override
+        @Override
+        public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+            return false;
+        }
+
+        @Override
+        public void onPageFinished(WebView view, String url) {
+            super.onPageFinished(view, url);
+            dismissProgress();
         }
 
         @Override
@@ -154,56 +185,36 @@ public class WebViewWalletAddActivity extends BaseActivity {
             super.onPageCommitVisible(view, url);
         }
 
+        // 🔥 Prevent Stripe/WebView renderer crash killing app
         @Override
-        public void onPageFinished(WebView view, String url) {
-            // TODO Auto-generated method stub
-            // progress.setVisibility(View.GONE);
-            super.onPageFinished(view, url);
-            dismissProgress();
+        public boolean onRenderProcessGone(WebView view, android.webkit.RenderProcessGoneDetail detail) {
+            Log.e(TAG, "WebView crashed but app continues");
+            return true;
         }
     }
 
+    // ===================== CACHE CLEANER (UNCHANGED) =====================
     static int clearCacheFolder(final File dir, final int numDays) {
-
         int deletedFiles = 0;
         if (dir != null && dir.isDirectory()) {
             try {
                 for (File child : dir.listFiles()) {
-
-                    //first delete subdirectories recursively
                     if (child.isDirectory()) {
                         deletedFiles += clearCacheFolder(child, numDays);
                     }
-
-                    //then delete the files and subdirectories in this dir
-                    //only empty directories can be deleted, so subdirs have been done first
                     if (child.lastModified() < new Date().getTime() - numDays * DateUtils.DAY_IN_MILLIS) {
-                        if (child.delete()) {
-                            deletedFiles++;
-                        }
+                        if (child.delete()) deletedFiles++;
                     }
                 }
             } catch (Exception e) {
-                Log.e(TAG, String.format("Failed to clean the cache, error %s", e.getMessage()));
+                Log.e(TAG, "Cache error: " + e.getMessage());
             }
         }
         return deletedFiles;
     }
 
-    /*
-     * Delete the files older than numDays days from the application cache
-     * 0 means all files.
-     *
-     */
-
     public static void clearCache(final Context context, final int numDays) {
-        Log.e(TAG, String.format("Starting cache prune, deleting files older than %d days", numDays));
-        int numDeletedFiles = clearCacheFolder(context.getCacheDir(), numDays);
-        Log.e(TAG, String.format("Cache pruning completed, %d files deleted", numDeletedFiles));
-    }
-
-    @Override
-    protected void onRestart() {
-        super.onRestart();
+        Log.e(TAG, "Cleaning cache...");
+        clearCacheFolder(context.getCacheDir(), numDays);
     }
 }

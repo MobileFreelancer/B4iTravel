@@ -17,6 +17,9 @@ import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.view.Window;
 import android.view.WindowManager;
+import android.webkit.RenderProcessGoneDetail;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -116,6 +119,9 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
     private boolean isFirstLoad = true;
     private RecyclerView rvProductVariation;
 
+    // FIX: Track whether progress is currently showing to avoid double-show
+    private boolean isProgressShowing = false;
+
     public enum State {
         EXPANDED,
         COLLAPSED,
@@ -178,7 +184,6 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
                         scrollY > oldScrollY) {
                     if (!categoryList.relatedIds.isEmpty()) {
                         if (isFirstLoad) {
-                            //getRelatedProduct();
                             isFirstLoad = false;
                             binding.llRelatedItem.setVisibility(View.VISIBLE);
                         }
@@ -210,7 +215,7 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
                 decorView.getViewTreeObserver().removeOnGlobalLayoutListener(this);
                 Rect rect = new Rect();
                 decorView.getWindowVisibleDisplayFrame(rect);
-                int statusBarHeight = rect.top; // This is the height of the status bar
+                int statusBarHeight = rect.top;
                 binding.crMain.setFitsSystemWindows(true);
                 CoordinatorLayout.LayoutParams layoutParams = new CoordinatorLayout.LayoutParams(
                         CoordinatorLayout.LayoutParams.MATCH_PARENT, CoordinatorLayout.LayoutParams.WRAP_CONTENT);
@@ -230,7 +235,6 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
         } catch (Exception ex) {
             Log.e("TAG", "Exception: " + ex.getMessage());
         }
-        /*int UIRequestedHeight = display.getHeight();*/
         int UIRequestedHeight = getResources().getDisplayMetrics().heightPixels;
         return rawDisplayHeight - UIRequestedHeight > 0;
     }
@@ -255,7 +259,6 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
         }
         AppBarLayout appBarLayout = findViewById(R.id.appbar);
 
-        // hiding & showing the title when toolbar expanded & collapsed
         appBarLayout.addOnOffsetChangedListener((appBarLayout1, i) -> {
             Drawable drawable12 = binding.toolbar.getNavigationIcon();
             drawable12.setColorFilter(Color.TRANSPARENT, PorterDuff.Mode.SRC_ATOP);
@@ -264,7 +267,6 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
                 if (mCurrentState != State.EXPANDED) {
                     Drawable drawable1 = binding.toolbar.getNavigationIcon();
                     drawable1.setColorFilter(Color.parseColor(getPreferences().getString(Constant.SECOND_COLOR, Constant.SECONDARY_COLOR)), PorterDuff.Mode.SRC_ATOP);
-
                     binding.toolbar.setBackgroundColor(Color.TRANSPARENT);
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
                         Window window = getWindow();
@@ -276,7 +278,6 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
                 if (mCurrentState != State.COLLAPSED) {
                     Drawable drawable1 = binding.toolbar.getNavigationIcon();
                     drawable1.setColorFilter(Color.parseColor(getPreferences().getString(Constant.SECOND_COLOR, Constant.SECONDARY_COLOR)), PorterDuff.Mode.SRC_ATOP);
-
                     binding.toolbar.setBackgroundColor(Color.parseColor(getPreferences().getString(Constant.APP_COLOR, Constant.PRIMARY_COLOR)));
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
                         Window window = getWindow();
@@ -329,7 +330,6 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
         }
     }
 
-    //TODO:For deepLinking
     public void getIntentData() {
         Intent intent = getIntent();
         if (intent.hasExtra(RequestParamUtils.fromdeeplink)) {
@@ -337,12 +337,6 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
         } else {
             isDeepLinking = false;
         }
-
-//        if(Constant.IS_RTL) {
-//            tvAvailibilitytext.setText(":" + getResources().getString(R.string.availability));
-//        }else {
-//            tvAvailibilitytext.setText( getResources().getString(R.string.availability)+":");
-//        }
     }
 
     private void setColorTheme() {
@@ -354,7 +348,7 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
         binding.tvTwo.setTextColor(Color.parseColor(getPreferences().getString(Constant.SECOND_COLOR, Constant.SECONDARY_COLOR)));
         binding.tvOne.setTextColor(Color.parseColor(getPreferences().getString(Constant.SECOND_COLOR, Constant.SECONDARY_COLOR)));
         binding.tvSellerInfoTitle.setTextColor(Color.parseColor(getPreferences().getString(Constant.SECOND_COLOR, Constant.SECONDARY_COLOR)));
-//        binding.tvBuyNow.setBackgroundColor(Color.parseColor(getPreferences().getString(Constant.SECOND_COLOR, Constant.SECONDARY_COLOR)));
+
         String htmlPrice;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             htmlPrice = String.valueOf(Html.fromHtml(categoryList.priceHtml + "", Html.FROM_HTML_MODE_COMPACT));
@@ -372,8 +366,6 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
             binding.flAddToCart.setVisibility(View.VISIBLE);
         }
 
-//        GradientDrawable gd = (GradientDrawable) llratting.getBackground();
-//        gd.setStroke(5, Color.parseColor(getPreferences().getString(Constant.SECOND_COLOR, Constant.SECONDARY_COLOR)));
         binding.ivDetailMore.setColorFilter(Color.parseColor(getPreferences().getString(Constant.SECOND_COLOR, Constant.SECONDARY_COLOR)));
         binding.ivQuickOverViewMore.setColorFilter(Color.parseColor(getPreferences().getString(Constant.SECOND_COLOR, Constant.SECONDARY_COLOR)));
         binding.tvSellerMore.setTextColor(Color.parseColor(getPreferences().getString(Constant.SECOND_COLOR, Constant.SECONDARY_COLOR)));
@@ -387,7 +379,7 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
         binding.tvRatingTitle.setTextColor(Color.parseColor(getPreferences().getString(Constant.SECOND_COLOR, Constant.SECONDARY_COLOR)));
         binding.tvProductNameOne.setTextColor(Color.parseColor(getPreferences().getString(Constant.SECOND_COLOR, Constant.SECONDARY_COLOR)));
         binding.tvProductNameTwo.setTextColor(Color.parseColor(getPreferences().getString(Constant.SECOND_COLOR, Constant.SECONDARY_COLOR)));
-        // tvContactSeller.setBackgroundColor(Color.parseColor(getPreferences().getString(Constant.SECOND_COLOR, Constant.SECONDARY_COLOR)));
+
         Drawable unwrappedDrawable = binding.tvContactSeller.getBackground();
         Drawable wrappedDrawable = DrawableCompat.wrap(unwrappedDrawable);
         DrawableCompat.setTint(wrappedDrawable, (Color.parseColor(getPreferences().getString(Constant.SECOND_COLOR, Constant.SECONDARY_COLOR))));
@@ -400,16 +392,13 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
         Drawable drawables = DrawableCompat.wrap(background);
         DrawableCompat.setTint(drawables, (Color.parseColor(getPreferences().getString(Constant.SECOND_COLOR, Constant.SECONDARY_COLOR))));
 
-
         Drawable background1 = binding.flBuyNow.getBackground();
         Drawable drawables1 = DrawableCompat.wrap(background1);
         DrawableCompat.setTint(drawables1, (Color.parseColor(getPreferences().getString(Constant.SECOND_COLOR, Constant.SECONDARY_COLOR))));
 
-
         Drawable unwrappedDrawables = binding.tvViewStore.getBackground();
         Drawable wrappedDrawables = DrawableCompat.wrap(unwrappedDrawables);
         DrawableCompat.setTint(wrappedDrawables, getResources().getColor(R.color.black));
-//        tvViewStore.setBackgroundColor(Color.parseColor(getPreferences().getString(Constant.SECOND_COLOR, Constant.SECONDARY_COLOR)));
     }
 
     public void verificationReview(String userId) {
@@ -420,7 +409,6 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
                 JSONObject jsonObject = new JSONObject();
                 jsonObject.put(RequestParamUtils.USER_ID, userId);
                 jsonObject.put(RequestParamUtils.PRODUCT_ID, categoryList.id);
-//                Log.e("?lang=fr: ", getPreferences().getString(RequestParamUtils.DefaultLanguage, "") );
                 postApi.callPostApi(new URLS().VERIFY_REVIEW + getPreferences().getString(RequestParamUtils.CurrencyText, ""), jsonObject.toString());
             } catch (Exception e) {
                 Log.e("verificationReview", e.getMessage());
@@ -431,10 +419,52 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
     }
 
     private void setData() {
-//        GlideDrawableImageViewTarget ivSmily = new GlideDrawableImageViewTarget(ivProgress);
         Glide.with(this).load(R.raw.loader).into(binding.ivProgress);
+
+        // FIX: WebView with crash handler to prevent app kill on renderer OOM
         if (categoryList.additionInfoHtml != null && !categoryList.additionInfoHtml.equals("")) {
-            binding.wvInfo.loadData(categoryList.additionInfoHtml, "text/html; charset=UTF-8", null);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                binding.wvInfo.setWebViewClient(new WebViewClient() {
+                    @Override
+                    public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+                        Log.e(TAG, "WebView renderer process gone. didCrash=" + detail.didCrash());
+                        try {
+                            // Remove crashed WebView from parent to avoid further issues
+                            if (binding.wvInfo.getParent() != null) {
+                                ((ViewGroup) binding.wvInfo.getParent()).removeView(binding.wvInfo);
+                            }
+                        } catch (Exception e) {
+                            Log.e(TAG, "Error removing crashed WebView: " + e.getMessage());
+                        }
+                        // Return true = we handled it, app will NOT crash
+                        return true;
+                    }
+                });
+            }
+            String html =
+                    "<html>" +
+                            "<head>" +
+                            "<meta name='viewport' content='width=device-width, initial-scale=1'>" +
+                            "<style>" +
+                            "table{width:100%;border-collapse:collapse;}" +
+                            "td,th{padding:8px;word-wrap:break-word;}" +
+                            "body{margin:0;padding:0;}" +
+                            "</style>" +
+                            "</head>" +
+                            "<body>" +
+                            categoryList.additionInfoHtml +
+                            "</body>" +
+                            "</html>";
+
+            binding.wvInfo.loadDataWithBaseURL(
+                    null,
+                    html,
+                    "text/html",
+                    "UTF-8",
+                    null
+            );
+            Log.e(TAG, "Error categoryList additionInfoHtml WebView: " + categoryList.additionInfoHtml);
+
         } else {
             binding.llInfo.setVisibility(View.GONE);
         }
@@ -451,30 +481,12 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
         }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-//            tvProductName.setText(categoryList.name + "");
             binding.tvProductName.setText(Html.fromHtml(categoryList.name + "", Html.FROM_HTML_MODE_LEGACY));
         } else {
-//            tvProductName.setText(categoryList.name + "");
             binding.tvProductName.setText(Html.fromHtml(categoryList.name + ""));
         }
 
-//        if (price == null) {
-//            price = categoryList.priceHtml;
-//        }
-
-//        Utils.setPrice(categoryList.priceHtml,tvPrice,tvPrice1,this);
-
         setPrice(categoryList.priceHtml);
-
-//        if (categoryList != null && categoryList.averageRating != null && categoryList.averageRating.equals("")) {
-//            tvRatting.setText("0");
-//        } else {
-//            if (categoryList.averageRating != null && !categoryList.averageRating.equals("0")) {
-//                tvRatting.setText(Constant.setDecimalOne(Double.parseDouble(categoryList.averageRating)));
-//            } else {
-//                tvRatting.setText("0");
-//            }
-//        }
 
         if (categoryList.inStock) {
             binding.tvAvailibility.setText(R.string.in_stock);
@@ -513,12 +525,10 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
         } else {
             binding.llQuickOverView.setVisibility(View.GONE);
         }
-//        showBackButton();
-//        showCart();
-//        settvImage();
+
         setReviewData();
         setListRecycleView();
-//      hideSearchNotification();
+
         switch (categoryList.type) {
             case RequestParamUtils.variable:
                 getVariation();
@@ -532,7 +542,6 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
                     images.type = "Video";
                     categoryList.images.add(0, images);
                 }
-
                 if (databaseHelper.getProductFromCartById(categoryList.id + "") != null) {
                     binding.tvCart.setText(getResources().getString(R.string.go_to_cart));
                 } else {
@@ -549,7 +558,6 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
                     images.type = "Video";
                     categoryList.images.add(0, images);
                 }
-
                 if (databaseHelper.getProductFromCartById(categoryList.id + "") != null) {
                     binding.tvCart.setText(getResources().getString(R.string.go_to_cart));
                 } else {
@@ -581,26 +589,41 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
         }
     }
 
+    // FIX: setPrice now offloads HTML parsing to a background thread to avoid ANR/jank
     public void setPrice(String price) {
-        if (price.isEmpty()) {
+        if (price == null || price.isEmpty()) {
             price = categoryList.priceHtml;
-            return;
+            if (price == null || price.isEmpty()) return;
         }
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            tvPrice.setText(Html.fromHtml(price, Html.FROM_HTML_MODE_COMPACT));
-        } else {
-            String strPrice = Html.fromHtml(price + " ") + "";
-            tvPrice.setText(strPrice);
-        }
-        tvPrice.setTextSize(15);
-        setPrice(tvPrice, tvPrice1, price);
+        final String finalPrice = price;
 
-        if (!categoryList.type.equals("variable")) {
-            showDiscount(binding.tvDiscount, categoryList.salePrice, categoryList.regularPrice);
-        } else {
-            showDiscount(binding.tvDiscount, CheckIsVariationAvailable.salePrice + "", CheckIsVariationAvailable.regularPrice + "");
-        }
+        new Thread(() -> {
+            // Parse HTML off the main thread
+            final CharSequence parsedPrice;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                parsedPrice = Html.fromHtml(finalPrice, Html.FROM_HTML_MODE_COMPACT);
+            } else {
+                parsedPrice = Html.fromHtml(finalPrice + " ");
+            }
+
+            // Update UI back on the main thread
+            runOnUiThread(() -> {
+                if (tvPrice == null || isFinishing() || isDestroyed()) return;
+
+                tvPrice.setText(parsedPrice);
+                tvPrice.setTextSize(15);
+                setPrice(tvPrice, tvPrice1, finalPrice);
+
+                if (!categoryList.type.equals("variable")) {
+                    showDiscount(binding.tvDiscount, categoryList.salePrice, categoryList.regularPrice);
+                } else {
+                    showDiscount(binding.tvDiscount,
+                            CheckIsVariationAvailable.salePrice + "",
+                            CheckIsVariationAvailable.regularPrice + "");
+                }
+            });
+        }).start();
     }
 
     private void setProductDescription() {
@@ -646,17 +669,20 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
         }
     }
 
+    // FIX: showProgress only on page 1 to avoid stacking multiple progress dialogs
     public void getVariation() {
         if (VariationPage == 1) {
             variationList = new ArrayList<>();
+            // Only show progress once on the very first variation fetch
+            if (!isProgressShowing) {
+                isProgressShowing = true;
+                showProgress("");
+            }
         }
         if (Utils.isInternetConnected(this)) {
-            showProgress("");
             GetApi getApi = new GetApi(this, RequestParamUtils.getVariation, this, getlanuage());
-
             new URLS();
             String strURl = URLS.WOO_MAIN_URL + new URLS().WOO_PRODUCT_URL + "/" + categoryList.id + "/" + new URLS().WOO_VARIATION;
-
             if (getPreferences().getString(RequestParamUtils.CurrencyText, "").equals("")) {
                 strURl = strURl + "?page=" + VariationPage;
             } else {
@@ -664,13 +690,15 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
             }
             getApi.callGetApi(strURl);
         } else {
+            // FIX: Dismiss progress if no internet
+            isProgressShowing = false;
+            dismissProgress();
             Toast.makeText(this, R.string.internet_not_working, Toast.LENGTH_LONG).show();
         }
     }
 
     public void getReview() {
         if (Utils.isInternetConnected(this)) {
-            showProgress("");
             GetApi getApi = new GetApi(this, RequestParamUtils.getReview, this, getlanuage());
             getApi.setisDialogShow(false);
             new URLS();
@@ -735,7 +763,7 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
         binding.rvRelatedProduct.setHasFixedSize(true);
         relatedProductAdapter.notifyDataSetChanged();
         binding.rvRelatedProduct.setRecycledViewPool(new RecyclerView.RecycledViewPool());
-        binding.rvRelatedProduct.addItemDecoration(new EqualSpacingItemDecoration(10, EqualSpacingItemDecoration.HORIZONTAL)); // 16px. In practice, you'll want to use getDimensionPixelSize
+        binding.rvRelatedProduct.addItemDecoration(new EqualSpacingItemDecoration(10, EqualSpacingItemDecoration.HORIZONTAL));
     }
 
     @Override
@@ -743,10 +771,10 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
         dismissProgress();
         switch (methodName) {
             case RequestParamUtils.getVariation:
-                JSONArray jsonArray = null;
+                // FIX: Handle all exit paths - null/empty response must also dismiss progress
                 if (response != null && response.length() > 0) {
                     try {
-                        jsonArray = new JSONArray(response);
+                        JSONArray jsonArray = new JSONArray(response);
                         for (int i = 0; i < jsonArray.length(); i++) {
                             String jsonResponse = jsonArray.get(i).toString();
                             Variation variationRider = new Gson().fromJson(
@@ -755,25 +783,39 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
                             variationList.add(variationRider);
                         }
                         if (jsonArray.length() == 10) {
-                            //more product available
+                            // More pages available — fetch next page
+                            // Do NOT call showProgress() again here; it's already showing
                             VariationPage++;
                             getVariation();
                         } else {
+                            // All pages loaded — now dismiss progress and finish setup
+                            isProgressShowing = false;
+                            dismissProgress();
                             variationPopupOrInPage();
+                            getReview();
+                            getDefaultVariationId();
                         }
                     } catch (Exception e) {
-                        Log.e(methodName + "Gson Exception is ", e.getMessage());
+                        Log.e(methodName + " Exception: ", e.getMessage());
+                        // FIX: Always dismiss on error
+                        isProgressShowing = false;
+                        dismissProgress();
                     }
-                    if (jsonArray == null || jsonArray.length() != 10) {
-                        getReview();
-                        getDefaultVariationId();
-                    }
+                } else {
+                    // FIX: Empty response — dismiss progress so it doesn't hang forever
+                    isProgressShowing = false;
+                    dismissProgress();
+                    // Still try to show whatever variations we have loaded so far
+                    variationPopupOrInPage();
+                    getReview();
+                    getDefaultVariationId();
                 }
                 break;
+
             case RequestParamUtils.getGroupProducts:
                 if (response != null && response.length() > 0) {
                     try {
-                        jsonArray = new JSONArray(response);
+                        JSONArray jsonArray = new JSONArray(response);
                         List<CategoryList> categoryLists = new ArrayList<>();
                         for (int i = 0; i < jsonArray.length(); i++) {
                             String jsonResponse = jsonArray.get(i).toString();
@@ -781,9 +823,6 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
                                     jsonResponse, new TypeToken<CategoryList>() {
                                     }.getType());
                             categoryLists.add(categoryListRider);
-//                        if (categoryListRider.type.equals("simple")) {
-//                            isGroupProductAddToCart(categoryListRider.id + "");
-//                        }
                         }
                         isGroupProductAddToCart();
                         groupProductAdapter.addAll(categoryLists);
@@ -793,15 +832,16 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
                             binding.rvGroupProduct.setVisibility(View.GONE);
                         }
                     } catch (Exception e) {
-                        Log.e(methodName + "Gson Exception is ", e.getMessage());
+                        Log.e(methodName + " Exception: ", e.getMessage());
                     }
                 }
                 getReview();
                 break;
+
             case RequestParamUtils.getReview:
                 if (response != null && response.length() > 0) {
                     try {
-                        jsonArray = new JSONArray(response);
+                        JSONArray jsonArray = new JSONArray(response);
                         List<ProductReview> reviewList = new ArrayList<>();
                         if (jsonArray.length() > 0) {
                             for (int i = 0; i < jsonArray.length(); i++) {
@@ -842,20 +882,20 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
                             binding.tvCheckAllReview.setVisibility(View.VISIBLE);
                             binding.ivReview.setVisibility(View.VISIBLE);
                         }
-                        dismissProgress();
                     } catch (Exception e) {
-                        Log.e(methodName + "Gson Exception is ", e.getMessage());
+                        Log.e(methodName + " Exception: ", e.getMessage());
                     }
                 } else {
                     binding.tvCheckAllReview.setVisibility(View.GONE);
                     binding.ivReview.setVisibility(View.GONE);
                 }
                 break;
+
             case RequestParamUtils.relatedProduct:
                 if (response != null && response.length() > 0) {
                     categoryLists.clear();
                     try {
-                        jsonArray = new JSONArray(response);
+                        JSONArray jsonArray = new JSONArray(response);
                         categoryLists = new ArrayList<>();
                         for (int i = 0; i < jsonArray.length(); i++) {
                             String jsonResponse = jsonArray.get(i).toString();
@@ -865,7 +905,6 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
                             categoryLists.add(categoryListRider);
                         }
                         relatedProductAdapter.addAll(categoryLists);
-                        dismissProgress();
                         binding.llRelatedItem.setVisibility(View.VISIBLE);
                     } catch (JSONException e) {
                         e.printStackTrace();
@@ -873,16 +912,17 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
                 } else {
                     binding.llRelatedItem.setVisibility(View.GONE);
                 }
-
                 binding.ivProgress.setVisibility(View.GONE);
                 break;
+
             case RequestParamUtils.removeWishList:
             case RequestParamUtils.addWishList:
-                dismissProgress();
                 break;
+
             case RequestParamUtils.addToAbandondCart:
                 Log.e("Response is ", response);
                 break;
+
             case RequestParamUtils.VERIFY_REVIEW:
                 try {
                     JSONObject jsonObject = new JSONObject(response);
@@ -897,17 +937,16 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
                             }
                             startActivity(i);
                         } else {
-                            String message = getResources().getString(R.string.review_verify);
-                            Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+                            Toast.makeText(this, getResources().getString(R.string.review_verify), Toast.LENGTH_LONG).show();
                         }
                     } else {
-                        String message = getResources().getString(R.string.review_verify);
-                        Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+                        Toast.makeText(this, getResources().getString(R.string.review_verify), Toast.LENGTH_LONG).show();
                     }
                 } catch (Exception e) {
                     Log.e("Exception =", e.getMessage());
                 }
                 break;
+
             case RequestParamUtils.PincodeView:
                 try {
                     JSONObject jsonObject = new JSONObject(response);
@@ -923,29 +962,21 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
                     Log.e(TAG, "onResponse: " + e.getMessage());
                 }
                 break;
-            case RequestParamUtils.IsUserExists:
 
-            if (response != null && response.length() > 0) {
+            case RequestParamUtils.IsUserExists:
+                if (response != null && response.length() > 0) {
                     try {
-//                        {
-//                            "is_user_exists": "true"
-//                        }
-//
                         JSONObject jsonObj = new JSONObject(response);
                         String status = jsonObj.getString("is_user_exists");
-                        Log.e("TAG", "onResponse:+++++ " + "" + status);
                         if (!status.equals("true")) {
                             setLogoutFornonExistUserDialog();
-                            //   Toast.makeText(this, "No Exist", Toast.LENGTH_LONG).show();
-
                         }
                     } catch (Exception e) {
-                        Log.e(methodName + "Gson Exception is ", e.getMessage());
-                        Toast.makeText(getApplicationContext(), R.string.something_went_wrong, Toast.LENGTH_SHORT).show(); //display in long period of time
+                        Log.e(methodName + " Exception: ", e.getMessage());
+                        Toast.makeText(getApplicationContext(), R.string.something_went_wrong, Toast.LENGTH_SHORT).show();
                     }
                 }
-
-            break;
+                break;
         }
     }
 
@@ -958,11 +989,6 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
                 break;
             }
         }
-//        if (databaseHelper.getProductFromCartById(id + "") != null) {
-//            tvCart.setText(getResources().getString(R.string.go_to_cart));
-//            return true;
-//        }
-//        return false;
     }
 
     private void setRate(int totalReview) {
@@ -1059,7 +1085,6 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
         if (outerPos != 11459060) {
             changePrice();
         } else if (outerPos == 11459060) {
-
             boolean isAllProductAdded = false;
             for (int i = 0; i < groupProductAdapter.getList().size(); i++) {
                 if (databaseHelper.getProductFromCartById(groupProductAdapter.getList().get(i).id + "") != null) {
@@ -1078,9 +1103,7 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
                 groupProductAdapter.notifyDataSetChanged();
             }
         }
-//        changePrice();
     }
-
 
     public Cart getCartVariationProduct() {
         Log.e("getCartVariation", "called");
@@ -1114,11 +1137,9 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
         cart.setManageStock(categoryList.manageStock);
         cart.setStockQuantity(CheckIsVariationAvailable.stockQuantity);
         setImagesByVariation(cart.getVariationid());
-
         cart.setProduct(new Gson().toJson(categoryList));
         setOriginalPrice(htmlPrice, appThumbnail, isManageStock);
         return cart;
-
     }
 
     public void getDefaultVariationId() {
@@ -1235,7 +1256,6 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
     }
 
     public void addToCart(Cart cart, String id) {
-        //   showCart();
         cart.setBuyNow(0);
         databaseHelper.addToCart(cart);
         Intent intent = new Intent(this, CartActivity.class);
@@ -1313,7 +1333,6 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
             if (isDialogShow) {
                 showProgress("");
             }
-
             PostApi postApi = new PostApi(ProductDetailActivity.this, RequestParamUtils.removeWishList, this, getlanuage());
             try {
                 JSONObject jsonObject = new JSONObject();
@@ -1331,8 +1350,6 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
     @Override
     protected void onRestart() {
         super.onRestart();
-//        showCart();
-
         if (!categoryList.type.equals("grouped")) {
             if (databaseHelper.getProductFromCartById(categoryList.id + "") != null) {
                 binding.tvCart.setText(getResources().getString(R.string.go_to_cart));
@@ -1349,7 +1366,6 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
                     break;
                 }
             }
-
             if (isAllProductAdded) {
                 binding.tvCart.setText(getResources().getString(R.string.go_to_cart));
             } else {
@@ -1394,8 +1410,6 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
         categoryList.priceHtml = priceHtml;
         categoryList.appthumbnail = appThumbnail;
         categoryList.manageStock = isManage;
-//        categoryList.price = CheckIsVariationAvailable.price + "";
-//        categoryList.taxPrice = CheckIsVariationAvailable.taxPrice + "";
     }
 
     public void setClickEvent() {
@@ -1423,7 +1437,6 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
 
         binding.tvCheck.setOnClickListener(v -> {
             String pinCode = binding.etPincode.getText().toString();
-
             if (pinCode.isEmpty()) {
                 Toast.makeText(this, Constant.settingOptions.errorMsgBlank, Toast.LENGTH_LONG).show();
             } else {
@@ -1494,7 +1507,6 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
                             Cart cart = getCartVariationProduct();
                             if (!databaseHelper.getVariationProductFromCart(cart)) {
                                 databaseHelper.addVariationProductToCart(getCartVariationProduct());
-                                //  showCart();
                                 toast.showToast(getString(R.string.item_added_to_your_cart));
                                 toast.showBlackBg();
                             }
@@ -1558,7 +1570,6 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
                                 startActivity(intent);
                             } else {
                                 databaseHelper.addVariationProductToCart(getCartVariationProduct());
-                                // showCart();
                                 toast.showToast(getString(R.string.item_added_to_your_cart));
                                 toast.showBlackBg();
                                 binding.tvCart.setText(getResources().getString(R.string.go_to_cart));
@@ -1585,7 +1596,6 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
                         startActivity(intent);
                     } else {
                         databaseHelper.addToCart(cart);
-                        // showCart();
                         toast.showToast(getString(R.string.item_added_to_your_cart));
                         toast.showBlackBg();
                         binding.tvCart.setText(getResources().getString(R.string.go_to_cart));
@@ -1594,17 +1604,9 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
                     if (value.contains(Constant.CURRENCYSYMBOL)) {
                         value = value.replaceAll(Constant.CURRENCYSYMBOL, "");
                     }
-                    if (value.contains(Constant.CURRENCYSYMBOL)) {
-                        value = value.replace(Constant.CURRENCYSYMBOL, "");
-                    }
                     value = value.replaceAll("\\s", "");
                     value = value.replaceAll(",", "");
                     Log.e(TAG, "tvCartClick: " + value);
-//                    try {
-//                        logAddedToCartEvent(String.valueOf(categoryList.id), categoryList.name, Constant.CURRENCYSYMBOL, Double.parseDouble(value));
-//                    } catch (Exception e) {
-//                        Log.e("TAG", "Exception: " + e.getMessage());
-//                    }
                     break;
                 case RequestParamUtils.grouped:
                     for (int i = 0; i < groupProductAdapter.getList().size(); i++) {
@@ -1635,7 +1637,6 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
                                 }
                             } else {
                                 databaseHelper.addToCart(cart);
-                                //  showCart();
                                 toast.showToast(getString(R.string.item_added_to_your_cart));
                                 toast.showBlackBg();
                                 binding.tvCart.setText(getResources().getString(R.string.go_to_cart));
@@ -1645,18 +1646,9 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
                             if (value.contains(Constant.CURRENCYSYMBOL)) {
                                 value = value.replaceAll(Constant.CURRENCYSYMBOL, "");
                             }
-                            if (value.contains(Constant.CURRENCYSYMBOL)) {
-                                value = value.replace(Constant.CURRENCYSYMBOL, "");
-                            }
                             value = value.replaceAll("\\s", "");
                             value = value.replaceAll(",", "");
                             Log.e(TAG, "tvCartClick: " + value);
-
-//                            try {
-//                                logAddedToCartEvent(String.valueOf(groupProductAdapter.getList().get(i).id), groupProductAdapter.getList().get(i).name, Constant.CURRENCYSYMBOL, Double.parseDouble(value));
-//                            } catch (Exception e) {
-//                                Log.e("TAG", "Exception: " + e.getMessage());
-//                            }
                         }
                     }
                     break;
@@ -1671,18 +1663,15 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
         });
 
         binding.tvViewStore.setOnClickListener(v -> sellerRedirection());
-
         binding.tvSellerName.setOnClickListener(v -> sellerRedirection());
 
         binding.ivShare.setOnClickListener(v -> {
             showProgress("");
-
             if (Constant.DeepLinkDomain != null && !Constant.DeepLinkDomain.isEmpty()) {
                 String strDescription;
                 if (categoryList.shortDescription != null && categoryList.shortDescription.length() > 0) {
                     if (categoryList.shortDescription.length() >= 300) {
-                        strDescription = categoryList.shortDescription;
-                        strDescription = strDescription.substring(0, 300);
+                        strDescription = categoryList.shortDescription.substring(0, 300);
                     } else {
                         strDescription = categoryList.shortDescription;
                     }
@@ -1693,12 +1682,10 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
                 DynamicLink dynamicLink = FirebaseDynamicLinks.getInstance().createDynamicLink()
                         .setLink(Uri.parse(categoryList.permalink + "#" + categoryList.id))
                         .setDomainUriPrefix(Constant.DeepLinkDomain)
-                        // Open links with this app on Android
                         .setAndroidParameters(
                                 new DynamicLink.AndroidParameters.Builder()
                                         .setMinimumVersion(Constant.PlaystoreMinimumVersion)
                                         .build())
-                        // Open links with com.example.ios on iOS
                         .setIosParameters(
                                 new DynamicLink.IosParameters.Builder(Constant.DynamicLinkIosParameters)
                                         .setAppStoreId(Constant.AppleAppStoreId)
@@ -1713,29 +1700,18 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
                         .buildDynamicLink();
 
                 Uri dynamicLinkUri = dynamicLink.getUri();
-
-                Log.e(TAG, "ivShareClick: " + dynamicLinkUri);
-
                 Task<ShortDynamicLink> shortLinkTask = FirebaseDynamicLinks.getInstance().createDynamicLink()
                         .setLink(dynamicLinkUri)
                         .setDomainUriPrefix(Constant.DeepLinkDomain)
-                        // Set parameters
-                        // ...
                         .buildShortDynamicLink()
                         .addOnCompleteListener(this, task -> {
                             dismissProgress();
                             try {
                                 Uri shortLink = task.getResult().getShortLink();
-                                Uri flowChartLink = task.getResult().getPreviewLink();
-                                Log.e(TAG, "shortLink: " + shortLink.toString());
                                 Intent shareIntent = new Intent(Intent.ACTION_SEND);
                                 shareIntent.setType("text/plain");
-                                Log.e(TAG, "categoryList Id: " + shortLink + "#" + categoryList.id);
                                 shareIntent.putExtra(Intent.EXTRA_TEXT, shortLink + "#" + categoryList.id);
-                                // shareIntent.putExtra(Intent.EXTRA_TEXT, categoryList.permalink);
                                 startActivity(Intent.createChooser(shareIntent, "Share link using"));
-
-                                Log.e(TAG, "shortLink: " + shortLink);
                             } catch (Exception e) {
                                 Log.e("Exception is ", e.getMessage());
                                 dismissProgress();
@@ -1745,7 +1721,6 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
                                 startActivity(Intent.createChooser(shareIntent, "Share link using"));
                             }
                         });
-                Log.e("Dynemic link is ", dynamicLink.getUri().toString());
             } else {
                 dismissProgress();
                 Intent shareIntent = new Intent(Intent.ACTION_SEND);
@@ -1761,7 +1736,6 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
                     alertDialog.show();
                 }
                 productColorAdapter.notifyDataSetChanged();
-//            productColorAdapter.addAllVariationList(variationList);
             } else if (categoryList.type.equals(RequestParamUtils.simple)) {
                 alertDialog.show();
             }
@@ -1786,26 +1760,13 @@ public class ProductDetailActivity extends BaseActivity implements OnItemClickLi
                 if (!userid.equals("")) {
                     removeWishList(true, userid, categoryList.id + "");
                 }
-
                 String value = tvPrice1.getText().toString();
                 if (value.contains(Constant.CURRENCYSYMBOL)) {
                     value = value.replaceAll(Constant.CURRENCYSYMBOL, "");
                 }
-                if (value.contains(Constant.CURRENCYSYMBOL)) {
-                    value = value.replace(Constant.CURRENCYSYMBOL, "");
-                }
                 value = value.replaceAll("\\s", "");
                 value = value.replaceAll(",", "");
-//                try {
-//                    logAddedToWishlistEvent(String.valueOf(categoryList.id), categoryList.name, Constant.CURRENCYSYMBOL, Double.parseDouble(value));
-//                } catch (Exception e) {
-//                    Log.e("TAG", "Exception: " + e.getMessage());
-//                }
             }
         });
-
     }
 }
-
-
-

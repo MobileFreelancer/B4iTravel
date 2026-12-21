@@ -538,6 +538,7 @@ public class HomeActivity extends BaseActivity implements OnItemClickListener, O
 
                         //set all constant value from the response
                         setConstantValue();
+                        printAllImageUrls();
 
                         //set delete diloge data
                         Constant.delete_account_alert_title=homeRider.delete_account_alert_title;
@@ -701,7 +702,161 @@ public class HomeActivity extends BaseActivity implements OnItemClickListener, O
     public void setText() {
         setBottomBar("home", homeBinding.svHome);
     }
+    private void printAllImageUrls() {
+        if (homeRider == null) return;
 
+        Log.d("IMAGE_URLS", "========== ALL IMAGE URLS FROM API ==========");
+
+        // 1. App Logo
+        if (homeRider.appLogo != null)
+            Log.d("IMAGE_URLS", "App Logo: " + homeRider.appLogo);
+
+        if (homeRider.appLogoLight != null)
+            Log.d("IMAGE_URLS", "App Logo Light: " + homeRider.appLogoLight);
+
+        // 2. Notification Icon
+        if (homeRider.notificationIcon != null)
+            Log.d("IMAGE_URLS", "Notification Icon: " + homeRider.notificationIcon);
+
+        // 3. Main Slider / Banner Images
+        if (homeRider.mainSlider != null) {
+            for (int i = 0; i < homeRider.mainSlider.size(); i++) {
+                if (homeRider.mainSlider.get(i).uploadImageUrl != null)
+                    Log.d("IMAGE_URLS", "Slider[" + i + "]: " + homeRider.mainSlider.get(i).uploadImageUrl);
+            }
+        }
+
+        // 4. Category Banner Images
+        if (homeRider.categoryBanners != null) {
+            for (int i = 0; i < homeRider.categoryBanners.size(); i++) {
+                if (homeRider.categoryBanners.get(i).catBannersImageUrl != null)
+                    Log.d("IMAGE_URLS", "CategoryBanner[" + i + "]: " + homeRider.categoryBanners.get(i).catBannersImageUrl);
+            }
+        }
+
+        // 5. Banner Ads (Vertical Banner)
+        if (homeRider.bannerAd != null) {
+            for (int i = 0; i < homeRider.bannerAd.size(); i++) {
+                if (homeRider.bannerAd.get(i).bannerAdImageUrl != null)
+                    Log.d("IMAGE_URLS", "BannerAd[" + i + "]: " + homeRider.bannerAd.get(i).bannerAdImageUrl);
+            }
+        }
+
+        // 6. Main Category Images
+        if (homeRider.mainCategory != null) {
+            for (int i = 0; i < homeRider.mainCategory.size(); i++) {
+                if (homeRider.mainCategory.get(i).mainCatImage != null)
+                    Log.d("IMAGE_URLS", "MainCategory[" + i + "] (" + homeRider.mainCategory.get(i).mainCatName + "): "
+                            + homeRider.mainCategory.get(i).mainCatImage);
+            }
+        }
+
+        // 7. All Categories
+        if (homeRider.allCategories != null) {
+            for (int i = 0; i < homeRider.allCategories.size(); i++) {
+                if (homeRider.allCategories.get(i).image != null)
+                    Log.d("IMAGE_URLS", "AllCategory[" + i + "] (" + homeRider.allCategories.get(i).image + "): "
+                            + homeRider.allCategories.get(i).image);
+            }
+        }
+
+        // 8. Feature Box / Six Reasons
+        if (homeRider.featureBox != null) {
+            for (int i = 0; i < homeRider.featureBox.size(); i++) {
+                if (homeRider.featureBox.get(i).featureImage != null)
+                    Log.d("IMAGE_URLS", "FeatureBox[" + i + "]: " + homeRider.featureBox.get(i).featureImage);
+            }
+        }
+
+        // 9. Products Carousel — Recent Products
+        if (homeRider.productsCarousel != null) {
+            if (homeRider.productsCarousel.recentProducts != null
+                    && homeRider.productsCarousel.recentProducts.products != null) {
+                for (int i = 0; i < homeRider.productsCarousel.recentProducts.products.size(); i++) {
+                    if (homeRider.productsCarousel.recentProducts.products.get(i).images != null) {
+                        for (int j = 0; j < homeRider.productsCarousel.recentProducts.products.get(i).images.size(); j++) {
+                            Log.d("IMAGE_URLS", "RecentProduct[" + i + "] img[" + j + "]: "
+                                    + homeRider.productsCarousel.recentProducts.products.get(i).images.get(j).src);
+                        }
+                    }
+                }
+            }
+
+            // 10. Feature Products
+            if (homeRider.productsCarousel.featureProducts != null
+                    && homeRider.productsCarousel.featureProducts.products != null) {
+                for (int i = 0; i < homeRider.productsCarousel.featureProducts.products.size(); i++) {
+                    if (homeRider.productsCarousel.featureProducts.products.get(i).images != null) {
+                        for (int j = 0; j < homeRider.productsCarousel.featureProducts.products.get(i).images.size(); j++) {
+                            Log.d("IMAGE_URLS", "FeatureProduct[" + i + "] img[" + j + "]: "
+                                    + homeRider.productsCarousel.featureProducts.products.get(i).images.get(j).src);
+                        }
+                    }
+                }
+            }
+
+            // 11. Popular Products
+            if (homeRider.productsCarousel.popularProducts != null
+                    && homeRider.productsCarousel.popularProducts.products != null) {
+                for (int i = 0; i < homeRider.productsCarousel.popularProducts.products.size(); i++) {
+                    if (homeRider.productsCarousel.popularProducts.products.get(i).images != null) {
+                        for (int j = 0; j < homeRider.productsCarousel.popularProducts.products.get(i).images.size(); j++) {
+                            Log.d("IMAGE_URLS", "PopularProduct[" + i + "] img[" + j + "]: "
+                                    + homeRider.productsCarousel.popularProducts.products.get(i).images.get(j).src);
+                        }
+                    }
+                }
+            }
+
+            // 12. Top Rated Products
+            if (homeRider.productsCarousel.topRatedProducts != null
+                    && homeRider.productsCarousel.topRatedProducts.products != null) {
+                for (int i = 0; i < homeRider.productsCarousel.topRatedProducts.products.size(); i++) {
+                    if (homeRider.productsCarousel.topRatedProducts.products.get(i).images != null) {
+                        for (int j = 0; j < homeRider.productsCarousel.topRatedProducts.products.get(i).images.size(); j++) {
+                            Log.d("IMAGE_URLS", "TopRatedProduct[" + i + "] img[" + j + "]: "
+                                    + homeRider.productsCarousel.topRatedProducts.products.get(i).images.get(j).src);
+                        }
+                    }
+                }
+            }
+
+            // 13. Special Deal Products
+            if (homeRider.productsCarousel.specialDealProducts != null
+                    && homeRider.productsCarousel.specialDealProducts.products != null) {
+                for (int i = 0; i < homeRider.productsCarousel.specialDealProducts.products.size(); i++) {
+                    if (homeRider.productsCarousel.specialDealProducts.products.get(i).images != null) {
+                        for (int j = 0; j < homeRider.productsCarousel.specialDealProducts.products.get(i).images.size(); j++) {
+                            Log.d("IMAGE_URLS", "SpecialDealProduct[" + i + "] img[" + j + "]: "
+                                    + homeRider.productsCarousel.specialDealProducts.products.get(i).images.get(j).src);
+                        }
+                    }
+                }
+            }
+        }
+
+        // 14. Custom Section
+        if (homeRider.custom_section != null) {
+            for (int i = 0; i < homeRider.custom_section.size(); i++) {
+                if (homeRider.custom_section.get(i).image != null)
+                    Log.d("IMAGE_URLS", "CustomSection[" + i + "]: " + homeRider.custom_section.get(i).image);
+            }
+        }
+
+        // 15. Popular Products (non-carousel fallback)
+        if (homeRider.popularProducts != null) {
+            for (int i = 0; i < homeRider.popularProducts.size(); i++) {
+                if (homeRider.popularProducts.get(i).images != null) {
+                    for (int j = 0; j < homeRider.popularProducts.get(i).images.size(); j++) {
+                        Log.d("IMAGE_URLS", "PopularProduct(fallback)[" + i + "] img[" + j + "]: "
+                                + homeRider.popularProducts.get(i).images.get(j).src);
+                    }
+                }
+            }
+        }
+
+        Log.d("IMAGE_URLS", "=============================================");
+    }
     private void setCheckoutURL(List<String> checkoutRedirectUrl) {
         Constant.CheckoutURL.clear();
         Constant.CheckoutURL = new ArrayList<>();
