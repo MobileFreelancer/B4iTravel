@@ -1,9 +1,113 @@
+
+# ==============================
+# IDE & Editor
+# ==============================
 *.iml
-.gradle
-/local.properties
-/.idea/workspace.xml
-/.idea/libraries
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ==============================
+# Gradle
+# ==============================
+.gradle/
+**/build/
+.gradle-cache/
+
+# ==============================
+# Android Studio
+# ==============================
+local.properties
+.cxx/
+.externalNativeBuild/
+captures/
+.navigation/
+
+# ==============================
+# Flutter & Dart
+# ==============================
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+coverage/
+.flutter-versions
+
+# ==============================
+# Generated Files
+# ==============================
+*.class
+*.log
+*.tmp
+*.bak
+*.orig
+
+# ==============================
+# macOS & Windows
+# ==============================
 .DS_Store
-/build
-/captures
-.externalNativeBuild
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ==============================
+# Archives & Backups
+# ==============================
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+*.bz2
+*.xz
+*.dmg
+*.iso
+*.bak
+*.old
+*.backup
+
+# ==============================
+# Android Signing & Credentials
+# ==============================
+*.jks
+*.keystore
+key.properties
+google-services.json
+
+# ==============================
+# Environment & Secrets
+# ==============================
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.mobileprovision
+
+# ==============================
+# Xcode / iOS
+# ==============================
+Pods/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+Flutter/ephemeral/
+ios/Flutter/.last_build_id
+
+# ==============================
+# Miscellaneous
+# ==============================
+*.patch
+*.diff
+*.stackdump
