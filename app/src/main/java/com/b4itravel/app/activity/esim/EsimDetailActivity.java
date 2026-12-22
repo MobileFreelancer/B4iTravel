@@ -1,0 +1,230 @@
+package com.b4itravel.app.activity.esim;
+
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.drawable.Drawable;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Toast;
+
+import androidx.core.graphics.drawable.DrawableCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+
+import com.b4itravel.app.R;
+import com.b4itravel.app.adapter.esim.PurchasedTopUpAdapter;
+import com.b4itravel.app.databinding.ActivityEsimDetailBinding;
+import com.b4itravel.app.model.esim.EsimModel;
+import com.b4itravel.app.model.esim.PurchasedTopUpModel;
+import com.b4itravel.app.repository.esim.EsimRepository;
+import com.b4itravel.app.repository.esim.EsimRepositoryProvider;
+import com.b4itravel.app.utils.BaseActivity;
+import com.b4itravel.app.utils.Constant;
+import com.bumptech.glide.Glide;
+
+import java.util.List;
+
+public class EsimDetailActivity extends BaseActivity {
+
+    private ActivityEsimDetailBinding binding;
+    private EsimRepository esimRepository;
+    private EsimModel esimModel;
+    private PurchasedTopUpAdapter purchasedTopUpAdapter;
+    private String iccid = "";
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        binding = ActivityEsimDetailBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
+
+        setToolbarTheme();
+        setScreenLayoutDirection();
+        settvTitle(getString(R.string.esim_details));
+        showBackButton();
+
+        esimRepository = EsimRepositoryProvider.getEsimRepository();
+
+        if (getIntent().hasExtra("esim")) {
+            esimModel = (EsimModel) getIntent().getSerializableExtra("esim");
+        }
+        if (getIntent().hasExtra("iccid")) {
+            iccid = getIntent().getStringExtra("iccid");
+        }
+
+        if (esimModel != null) {
+            displayEsimDetails(esimModel);
+        } else if (iccid != null && !iccid.isEmpty()) {
+            loadEsimDetailsByIccid(iccid);
+        } else {
+            Toast.makeText(this, "eSIM information not available.", Toast.LENGTH_SHORT).show();
+            finish();
+        }
+    }
+
+    private void loadEsimDetailsByIccid(String targetIccid) {
+        esimRepository.getEsimDetails(targetIccid, new EsimRepository.Callback<EsimModel>() {
+            @Override
+            public void onSuccess(EsimModel result) {
+                esimModel = result;
+                displayEsimDetails(result);
+            }
+
+            @Override
+            public void onError(String errorMessage, String errorCode) {
+                Toast.makeText(EsimDetailActivity.this, errorMessage, Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    private void displayEsimDetails(EsimModel esim) {
+        this.iccid = esim.iccid;
+
+        int secondColor = Color.parseColor(getPreferences().getString(Constant.SECOND_COLOR, Constant.SECONDARY_COLOR));
+
+        binding.tvPackageTitle.setText(esim.packageName);
+        binding.tvDetailIccid.setText(esim.getDisplayIccid());
+        binding.tvDetailIccid.setTextColor(secondColor);
+        binding.tvLpa.setText(esim.lpa != null ? esim.lpa : "Not available");
+        binding.tvMatchingId.setText(esim.matchingId != null ? esim.matchingId : "Not available");
+        binding.tvApnValue.setText(esim.apnValue != null ? esim.apnValue : "Not available");
+
+        // Copy icon tinting
+        binding.ivCopyIccid.setColorFilter(secondColor);
+        binding.ivCopyLpa.setColorFilter(secondColor);
+        binding.ivCopyMatchingId.setColorFilter(secondColor);
+        binding.ivCopyApn.setColorFilter(secondColor);
+
+        // Tint Buttons
+        if (binding.btnCheckBalance.getBackground() != null) {
+            Drawable wrapped = DrawableCompat.wrap(binding.btnCheckBalance.getBackground().mutate());
+            DrawableCompat.setTint(wrapped, secondColor);
+            binding.btnCheckBalance.setBackground(wrapped);
+        }
+        if (binding.btnInstallDirectly.getBackground() != null) {
+            Drawable wrapped = DrawableCompat.wrap(binding.btnInstallDirectly.getBackground().mutate());
+            DrawableCompat.setTint(wrapped, secondColor);
+            binding.btnInstallDirectly.setBackground(wrapped);
+        }
+        if (binding.btnBottomTopUp.getBackground() != null) {
+            Drawable wrapped = DrawableCompat.wrap(binding.btnBottomTopUp.getBackground().mutate());
+            DrawableCompat.setTint(wrapped, secondColor);
+            binding.btnBottomTopUp.setBackground(wrapped);
+        }
+
+        // QR Code Image
+        if (esim.qrCodeUrl != null && !esim.qrCodeUrl.isEmpty()) {
+            Glide.with(this).load(esim.qrCodeUrl).placeholder(R.drawable.ic_qr_code_placeholder).into(binding.ivQrCode);
+        } else {
+            binding.ivQrCode.setImageResource(R.drawable.ic_qr_code_placeholder);
+        }
+
+        // Operator Info
+        if (esim.operatorInfo != null) {
+            StringBuilder op = new StringBuilder();
+            op.append("Operator: ").append(esim.operatorInfo.name).append("\n");
+            if (esim.operatorInfo.supportedNetworks != null) {
+                op.append("Networks: ").append(String.join(", ", esim.operatorInfo.supportedNetworks)).append("\n");
+            }
+            if (esim.operatorInfo.supportedCountries != null) {
+                op.append("Countries: ").append(String.join(", ", esim.operatorInfo.supportedCountries)).append("\n");
+            }
+            if (esim.operatorInfo.networkTechnology != null) {
+                op.append("Technology: ").append(esim.operatorInfo.networkTechnology);
+            }
+            binding.tvOperatorDetails.setText(op.toString());
+        } else {
+            binding.tvOperatorDetails.setText("Operator information not available.");
+        }
+
+        // QR Instructions
+        if (esim.qrInstructions != null && !esim.qrInstructions.isEmpty()) {
+            StringBuilder sb = new StringBuilder("To activate your eSIM, scan the QR code on your eSIM compatible device:\n");
+            for (int i = 0; i < esim.qrInstructions.size(); i++) {
+                sb.append(i + 1).append(". ").append(esim.qrInstructions.get(i)).append("\n");
+            }
+            binding.tvQrInstructions.setText(sb.toString().trim());
+        }
+
+        // Manual Instructions
+        if (esim.manualInstructions != null && !esim.manualInstructions.isEmpty()) {
+            StringBuilder sb = new StringBuilder("To activate the eSIM manually on your eSIM capable device:\n");
+            for (int i = 0; i < esim.manualInstructions.size(); i++) {
+                sb.append(i + 1).append(". ").append(esim.manualInstructions.get(i)).append("\n");
+            }
+            binding.tvManualInstructions.setText(sb.toString().trim());
+        }
+
+        // Copy buttons
+        binding.ivCopyIccid.setOnClickListener(v -> copyToClipboard("ICCID", esim.iccid));
+        binding.ivCopyLpa.setOnClickListener(v -> copyToClipboard("LPA", esim.lpa));
+        binding.ivCopyMatchingId.setOnClickListener(v -> copyToClipboard("Matching ID", esim.matchingId));
+        binding.ivCopyApn.setOnClickListener(v -> copyToClipboard("APN Value", esim.apnValue));
+
+        // Check Balance Click
+        binding.btnCheckBalance.setOnClickListener(v -> {
+            Intent intent = new Intent(this, EsimUsageActivity.class);
+            intent.putExtra("iccid", esim.iccid);
+            startActivity(intent);
+        });
+
+        // Install Directly button
+        binding.btnInstallDirectly.setOnClickListener(v ->
+                Toast.makeText(this, "To install eSIM directly, please use the QR code or Manual installation steps below.", Toast.LENGTH_LONG).show()
+        );
+
+        // Top Up Button
+        if (esim.isTopUpEligible) {
+            binding.btnBottomTopUp.setVisibility(View.VISIBLE);
+            binding.btnBottomTopUp.setOnClickListener(v -> {
+                Intent intent = new Intent(this, TopUpDetailActivity.class);
+                intent.putExtra("iccid", esim.iccid);
+                intent.putExtra("esim", esim);
+                startActivity(intent);
+            });
+        } else {
+            binding.btnBottomTopUp.setVisibility(View.GONE);
+        }
+
+        // Purchased Top-Ups List
+        loadPurchasedTopUps(esim.iccid);
+    }
+
+    private void loadPurchasedTopUps(String targetIccid) {
+        purchasedTopUpAdapter = new PurchasedTopUpAdapter(this);
+        binding.rvPurchasedTopUps.setLayoutManager(new LinearLayoutManager(this));
+        binding.rvPurchasedTopUps.setAdapter(purchasedTopUpAdapter);
+
+        esimRepository.getPurchasedTopUps(targetIccid, new EsimRepository.Callback<List<PurchasedTopUpModel>>() {
+            @Override
+            public void onSuccess(List<PurchasedTopUpModel> result) {
+                if (result != null && !result.isEmpty()) {
+                    binding.tvPurchasedTopUpsHeader.setVisibility(View.VISIBLE);
+                    binding.rvPurchasedTopUps.setVisibility(View.VISIBLE);
+                    purchasedTopUpAdapter.setItems(result);
+                } else {
+                    binding.tvPurchasedTopUpsHeader.setVisibility(View.GONE);
+                    binding.rvPurchasedTopUps.setVisibility(View.GONE);
+                }
+            }
+
+            @Override
+            public void onError(String errorMessage, String errorCode) {
+                binding.tvPurchasedTopUpsHeader.setVisibility(View.GONE);
+                binding.rvPurchasedTopUps.setVisibility(View.GONE);
+            }
+        });
+    }
+
+    private void copyToClipboard(String label, String value) {
+        if (value == null || value.isEmpty()) return;
+        ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+        ClipData clip = ClipData.newPlainText(label, value);
+        if (clipboard != null) {
+            clipboard.setPrimaryClip(clip);
+            Toast.makeText(this, label + " " + getString(R.string.copied_to_clipboard), Toast.LENGTH_SHORT).show();
+        }
+    }
+}

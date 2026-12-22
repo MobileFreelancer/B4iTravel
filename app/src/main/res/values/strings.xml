@@ -541,4 +541,50 @@
     <string name="pinterest">Pinterest</string>
     <string name="ciyashop">CiyaShop</string>
 
+    <!-- Airalo eSIM Integration -->
+    <string name="my_esims">My eSIMs</string>
+    <string name="esim_details">eSIM Details</string>
+    <string name="check_balance">Check Balance</string>
+    <string name="top_up">Top Up</string>
+    <string name="view_details">View Details</string>
+    <string name="iccid">ICCID:</string>
+    <string name="lpa">LPA:</string>
+    <string name="matching_id">Matching ID:</string>
+    <string name="apn_value">APN Value:</string>
+    <string name="apn_type">APN Type:</string>
+    <string name="operator_info">Operator Info:</string>
+    <string name="qr_code">QR Code:</string>
+    <string name="qr_code_installation">QR Code Installation:</string>
+    <string name="manual_installation">Manual Installation:</string>
+    <string name="install_directly">Install directly on your device</string>
+    <string name="install_on_device">INSTALL ON DEVICE</string>
+    <string name="copied_to_clipboard">Copied to clipboard</string>
+    <string name="buy_top_up_packages">Buy Top-Up Packages</string>
+    <string name="purchased_top_up_packages">Purchased Top-Up Packages</string>
+    <string name="enter_iccid">Enter ICCID:</string>
+    <string name="iccid_find_note">You can find your ICCID in My Account</string>
+    <string name="usage">Usage</string>
+    <string name="remaining_data">Remaining Data</string>
+    <string name="used_data">Used Data</string>
+    <string name="total_data">Total Data</string>
+    <string name="remaining_minutes">Remaining Minutes</string>
+    <string name="used_minutes">Used Minutes</string>
+    <string name="total_minutes">Total Minutes</string>
+    <string name="remaining_texts">Remaining Texts</string>
+    <string name="used_texts">Used Texts</string>
+    <string name="total_texts">Total Texts</string>
+    <string name="expiry_date">Expiry Date</string>
+    <string name="order_summary">Top-Up Order Summary</string>
+    <string name="proceed_to_checkout">PROCEED TO CHECKOUT</string>
+    <string name="add_to_cart">ADD TO CART</string>
+    <string name="no_esims_found">No eSIMs found for your account.</string>
+    <string name="no_topup_packages">No compatible top-up packages available.</string>
+    <string name="topup_status">Top-Up Purchase Status</string>
+    <string name="topup_successful">Top-Up Purchase Successful!</string>
+    <string name="topup_pending">Top-Up Provisioning Pending</string>
+    <string name="topup_failed">Top-Up Purchase Failed</string>
+    <string name="topup_cancelled">Top-Up Purchase Cancelled</string>
+    <string name="back_to_my_esims">Back to My eSIMs</string>
+    <string name="retry">Retry</string>
+
 </resources>

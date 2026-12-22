@@ -69,6 +69,28 @@
             android:exported="false"
             tools:node="merge"/>
 
+        <!-- Airalo eSIM Integration Activities -->
+        <activity
+            android:name="com.b4itravel.app.activity.esim.MyEsimsActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.b4itravel.app.activity.esim.EsimDetailActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.b4itravel.app.activity.esim.EsimUsageActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.b4itravel.app.activity.esim.TopUpDetailActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.b4itravel.app.activity.esim.TopUpStatusActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
         <uses-library
             android:name="org.apache.http.legacy"
             android:required="false" />

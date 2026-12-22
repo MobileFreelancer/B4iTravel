@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/crMain"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <com.google.android.material.appbar.AppBarLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:theme="@style/AppTheme.AppBarOverlay"
+            app:elevation="0dp">
+
+            <include layout="@layout/toolbar" />
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/_10sdp">
+
+                <!-- Main Details Card -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="@dimen/_7sdp"
+                    app:cardElevation="2dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/_12sdp">
+
+                        <!-- Package Title -->
+                        <com.b4itravel.app.customview.textview.TextViewBold
+                            android:id="@+id/tvPackageTitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/black"
+                            android:textSize="16sp" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginVertical="@dimen/_8sdp"
+                            android:background="@color/line_gray" />
+
+                        <!-- ICCID Row & Copy -->
+                        <com.b4itravel.app.customview.textview.TextViewBold
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/iccid"
+                            android:textColor="@color/black"
+                            android:textSize="14sp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_2sdp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <com.b4itravel.app.customview.textview.TextViewBold
+                                android:id="@+id/tvDetailIccid"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:textColor="@color/black"
+                                android:textSize="13sp" />
+
+                            <ImageView
+                                android:id="@+id/ivCopyIccid"
+                                android:layout_width="@dimen/_20sdp"
+                                android:layout_height="@dimen/_20sdp"
+                                android:contentDescription="@string/copied_to_clipboard"
+                                android:padding="@dimen/_2sdp"
+                                android:src="@drawable/ic_copy_esim" />
+                        </LinearLayout>
+
+                        <!-- CHECK BALANCE Button -->
+                        <com.b4itravel.app.customview.textview.TextViewRegular
+                            android:id="@+id/btnCheckBalance"
+                            style="@style/txt_white_small"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_10sdp"
+                            android:background="@drawable/primary_round_button"
+                            android:gravity="center"
+                            android:paddingHorizontal="@dimen/_16sdp"
+                            android:paddingVertical="@dimen/_8sdp"
+                            android:text="@string/check_balance" />
+
+                        <!-- QR Code Section -->
+                        <com.b4itravel.app.customview.textview.TextViewBold
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_12sdp"
+                            android:text="@string/qr_code"
+                            android:textColor="@color/black"
+                            android:textSize="14sp" />
+
+                        <ImageView
+                            android:id="@+id/ivQrCode"
+                            android:layout_width="@dimen/_140sdp"
+                            android:layout_height="@dimen/_140sdp"
+                            android:layout_gravity="center_horizontal"
+                            android:layout_marginTop="@dimen/_6sdp"
+                            android:contentDescription="@string/qr_code"
+                            android:scaleType="fitCenter"
+                            android:src="@drawable/ic_qr_code_placeholder" />
+
+                        <!-- LPA & Matching ID -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_10sdp"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <com.b4itravel.app.customview.textview.TextViewBold
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/lpa"
+                                    android:textColor="@color/black"
+                                    android:textSize="12sp" />
+
+                                <com.b4itravel.app.customview.textview.TextViewRegular
+                                    android:id="@+id/tvLpa"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="@dimen/_4sdp"
+                                    android:layout_weight="1"
+                                    android:textColor="@color/black"
+                                    android:textSize="12sp" />
+
+                                <ImageView
+                                    android:id="@+id/ivCopyLpa"
+                                    android:layout_width="@dimen/_18sdp"
+                                    android:layout_height="@dimen/_18sdp"
+                                    android:contentDescription="@string/copied_to_clipboard"
+                                    android:src="@drawable/ic_copy_esim" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/_4sdp"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <com.b4itravel.app.customview.textview.TextViewBold
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/matching_id"
+                                    android:textColor="@color/black"
+                                    android:textSize="12sp" />
+
+                                <com.b4itravel.app.customview.textview.TextViewRegular
+                                    android:id="@+id/tvMatchingId"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="@dimen/_4sdp"
+                                    android:layout_weight="1"
+                                    android:textColor="@color/black"
+                                    android:textSize="12sp" />
+
+                                <ImageView
+                                    android:id="@+id/ivCopyMatchingId"
+                                    android:layout_width="@dimen/_18sdp"
+                                    android:layout_height="@dimen/_18sdp"
+                                    android:contentDescription="@string/copied_to_clipboard"
+                                    android:src="@drawable/ic_copy_esim" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/_4sdp"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <com.b4itravel.app.customview.textview.TextViewBold
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/apn_value"
+                                    android:textColor="@color/black"
+                                    android:textSize="12sp" />
+
+                                <com.b4itravel.app.customview.textview.TextViewRegular
+                                    android:id="@+id/tvApnValue"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="@dimen/_4sdp"
+                                    android:layout_weight="1"
+                                    android:textColor="@color/black"
+                                    android:textSize="12sp" />
+
+                                <ImageView
+                                    android:id="@+id/ivCopyApn"
+                                    android:layout_width="@dimen/_18sdp"
+                                    android:layout_height="@dimen/_18sdp"
+                                    android:contentDescription="@string/copied_to_clipboard"
+                                    android:src="@drawable/ic_copy_esim" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- Operator Info Card -->
+                        <com.b4itravel.app.customview.textview.TextViewBold
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_12sdp"
+                            android:text="@string/operator_info"
+                            android:textColor="@color/black"
+                            android:textSize="14sp" />
+
+                        <com.b4itravel.app.customview.textview.TextViewRegular
+                            android:id="@+id/tvOperatorDetails"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_4sdp"
+                            android:background="@color/line_gray"
+                            android:padding="@dimen/_8sdp"
+                            android:textColor="@color/black"
+                            android:textSize="12sp" />
+
+                        <!-- Install directly on device Banner -->
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_12sdp"
+                            app:cardBackgroundColor="@color/line_gray"
+                            app:cardCornerRadius="@dimen/_4sdp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:padding="@dimen/_10sdp">
+
+                                <com.b4itravel.app.customview.textview.TextViewBold
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/install_directly"
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp" />
+
+                                <com.b4itravel.app.customview.textview.TextViewRegular
+                                    android:id="@+id/btnInstallDirectly"
+                                    style="@style/txt_white_small"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/_6sdp"
+                                    android:background="@drawable/primary_round_button"
+                                    android:gravity="center"
+                                    android:paddingHorizontal="@dimen/_12sdp"
+                                    android:paddingVertical="@dimen/_6sdp"
+                                    android:text="@string/install_on_device" />
+
+                                <com.b4itravel.app.customview.textview.TextViewLight
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/_4sdp"
+                                    android:text="Open instructions or link on your device receiving the eSIM."
+                                    android:textColor="@color/gray"
+                                    android:textSize="11sp" />
+                            </LinearLayout>
+                        </androidx.cardview.widget.CardView>
+
+                        <!-- QR Code Installation Instructions -->
+                        <com.b4itravel.app.customview.textview.TextViewBold
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_14sdp"
+                            android:text="@string/qr_code_installation"
+                            android:textColor="@color/black"
+                            android:textSize="14sp" />
+
+                        <com.b4itravel.app.customview.textview.TextViewRegular
+                            android:id="@+id/tvQrInstructions"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_4sdp"
+                            android:textColor="@color/gray_dark_main"
+                            android:textSize="12sp" />
+
+                        <!-- Manual Installation Instructions -->
+                        <com.b4itravel.app.customview.textview.TextViewBold
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_12sdp"
+                            android:text="@string/manual_installation"
+                            android:textColor="@color/black"
+                            android:textSize="14sp" />
+
+                        <com.b4itravel.app.customview.textview.TextViewRegular
+                            android:id="@+id/tvManualInstructions"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_4sdp"
+                            android:textColor="@color/gray_dark_main"
+                            android:textSize="12sp" />
+
+                        <!-- Purchased Top-Up Packages Section -->
+                        <com.b4itravel.app.customview.textview.TextViewBold
+                            android:id="@+id/tvPurchasedTopUpsHeader"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_14sdp"
+                            android:text="@string/purchased_top_up_packages"
+                            android:textColor="@color/black"
+                            android:textSize="14sp" />
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/rvPurchasedTopUps"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_4sdp"
+                            android:nestedScrollingEnabled="false" />
+
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <!-- Bottom Action Bar: Top Up Button -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/white"
+            android:elevation="4dp"
+            android:padding="@dimen/_8sdp">
+
+            <com.b4itravel.app.customview.textview.TextViewRegular
+                android:id="@+id/btnBottomTopUp"
+                style="@style/txt_white_small"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/primary_round_button"
+                android:gravity="center"
+                android:paddingVertical="@dimen/_10sdp"
+                android:text="@string/top_up" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

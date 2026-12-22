@@ -903,6 +903,15 @@ public class AccountActivity extends BaseActivity implements OnResponseListner, 
             startActivity(intent);
         });
 
+        binding.tvMyEsim.setOnClickListener(v -> {
+            if (customerId.equals("")) {
+                setLogin();
+            } else {
+                Intent intent = new Intent(AccountActivity.this, com.b4itravel.app.activity.esim.MyEsimsActivity.class);
+                startActivity(intent);
+            }
+        });
+
         binding.tvAboutUs.setOnClickListener(v -> {
             Intent intent = new Intent(AccountActivity.this, AboutUsActivity.class);
             startActivity(intent);

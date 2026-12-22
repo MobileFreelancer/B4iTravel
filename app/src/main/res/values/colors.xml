@@ -49,8 +49,7 @@
 
     <color name="lightgrey">#D3D5D5</color>
 
-
-    <!--    For Country Code Picker-->
+    <!-- For Country Code Picker-->
     <color name="defaultTextColor">@android:color/black</color>
 </resources>
 

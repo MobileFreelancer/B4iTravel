@@ -1,0 +1,404 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/crMain"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <com.google.android.material.appbar.AppBarLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:theme="@style/AppTheme.AppBarOverlay"
+            app:elevation="0dp">
+
+            <include layout="@layout/toolbar" />
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+            android:id="@+id/swipeRefreshUsage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.core.widget.NestedScrollView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:fillViewport="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/_10sdp">
+
+                    <!-- Enter ICCID Section -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:cardBackgroundColor="@color/white"
+                        app:cardCornerRadius="@dimen/_7sdp"
+                        app:cardElevation="1dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical"
+                            android:padding="@dimen/_12sdp">
+
+                            <com.b4itravel.app.customview.textview.TextViewBold
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/enter_iccid"
+                                android:textColor="@color/black"
+                                android:textSize="16sp" />
+
+                            <com.b4itravel.app.customview.textview.TextViewLight
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/_2sdp"
+                                android:text="@string/iccid_find_note"
+                                android:textColor="@color/gray"
+                                android:textSize="11sp" />
+
+                            <EditText
+                                android:id="@+id/etIccidInput"
+                                android:layout_width="match_parent"
+                                android:layout_height="@dimen/_36sdp"
+                                android:layout_marginTop="@dimen/_8sdp"
+                                android:background="@color/line_gray"
+                                android:gravity="center"
+                                android:hint="89852350925012399483"
+                                android:inputType="number"
+                                android:paddingHorizontal="@dimen/_10sdp"
+                                android:textColor="@color/black"
+                                android:textSize="13sp" />
+
+                            <com.b4itravel.app.customview.textview.TextViewRegular
+                                android:id="@+id/btnCheckBalanceSubmit"
+                                style="@style/txt_white_small"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/_8sdp"
+                                android:background="@drawable/primary_round_button"
+                                android:gravity="center"
+                                android:paddingHorizontal="@dimen/_16sdp"
+                                android:paddingVertical="@dimen/_8sdp"
+                                android:text="@string/check_balance" />
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- Usage Content Layout (Hidden by default until valid ICCID is checked) -->
+                    <LinearLayout
+                        android:id="@+id/llUsageContent"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <!-- Usage Title -->
+                        <com.b4itravel.app.customview.textview.TextViewBold
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center_horizontal"
+                            android:layout_marginVertical="@dimen/_10sdp"
+                            android:text="@string/usage"
+                            android:textColor="@color/black"
+                            android:textSize="18sp" />
+
+                        <!-- Card 1: Data Usage -->
+                        <androidx.cardview.widget.CardView
+                            android:id="@+id/cvDataUsage"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/_6sdp"
+                            app:cardBackgroundColor="@color/white"
+                            app:cardCornerRadius="@dimen/_7sdp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_horizontal"
+                                android:orientation="vertical"
+                                android:padding="@dimen/_12sdp">
+
+                                <ImageView
+                                    android:id="@+id/ivDataIcon"
+                                    android:layout_width="@dimen/_28sdp"
+                                    android:layout_height="@dimen/_28sdp"
+                                    android:contentDescription="@string/remaining_data"
+                                    android:src="@drawable/ic_data_usage_vector" />
+
+                                <com.b4itravel.app.customview.textview.TextViewBold
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/_4sdp"
+                                    android:text="@string/remaining_data"
+                                    android:textColor="@color/gray"
+                                    android:textSize="12sp" />
+
+                                <com.b4itravel.app.customview.textview.TextViewBold
+                                    android:id="@+id/tvRemainingData"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="2.00 GB"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp" />
+
+                                <com.b4itravel.app.customview.textview.TextViewRegular
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/_4sdp"
+                                    android:text="@string/used_data"
+                                    android:textColor="@color/gray"
+                                    android:textSize="11sp" />
+
+                                <com.b4itravel.app.customview.textview.TextViewBold
+                                    android:id="@+id/tvUsedData"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="0.00 GB"
+                                    android:textColor="@color/black"
+                                    android:textSize="13sp" />
+
+                                <com.b4itravel.app.customview.textview.TextViewRegular
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/_4sdp"
+                                    android:text="@string/total_data"
+                                    android:textColor="@color/gray"
+                                    android:textSize="11sp" />
+
+                                <com.b4itravel.app.customview.textview.TextViewBold
+                                    android:id="@+id/tvTotalData"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="2.00 GB"
+                                    android:textColor="@color/black"
+                                    android:textSize="13sp" />
+
+                                <com.b4itravel.app.customview.textview.TextViewRegular
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/_4sdp"
+                                    android:text="@string/expiry_date"
+                                    android:textColor="@color/gray"
+                                    android:textSize="11sp" />
+
+                                <com.b4itravel.app.customview.textview.TextViewBold
+                                    android:id="@+id/tvDataExpiry"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="February 14, 2026"
+                                    android:textColor="@color/black"
+                                    android:textSize="12sp" />
+                            </LinearLayout>
+                        </androidx.cardview.widget.CardView>
+
+                        <!-- Card 2: Voice Usage -->
+                        <androidx.cardview.widget.CardView
+                            android:id="@+id/cvVoiceUsage"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/_6sdp"
+                            app:cardBackgroundColor="@color/white"
+                            app:cardCornerRadius="@dimen/_7sdp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_horizontal"
+                                android:orientation="vertical"
+                                android:padding="@dimen/_12sdp">
+
+                                <ImageView
+                                    android:id="@+id/ivVoiceIcon"
+                                    android:layout_width="@dimen/_28sdp"
+                                    android:layout_height="@dimen/_28sdp"
+                                    android:contentDescription="@string/remaining_minutes"
+                                    android:src="@drawable/ic_call" />
+
+                                <com.b4itravel.app.customview.textview.TextViewBold
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/_4sdp"
+                                    android:text="@string/remaining_minutes"
+                                    android:textColor="@color/gray"
+                                    android:textSize="12sp" />
+
+                                <com.b4itravel.app.customview.textview.TextViewBold
+                                    android:id="@+id/tvRemainingVoice"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="0 mins"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp" />
+
+                                <com.b4itravel.app.customview.textview.TextViewRegular
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/_4sdp"
+                                    android:text="@string/used_minutes"
+                                    android:textColor="@color/gray"
+                                    android:textSize="11sp" />
+
+                                <com.b4itravel.app.customview.textview.TextViewBold
+                                    android:id="@+id/tvUsedVoice"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="0 mins"
+                                    android:textColor="@color/black"
+                                    android:textSize="13sp" />
+
+                                <com.b4itravel.app.customview.textview.TextViewRegular
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/_4sdp"
+                                    android:text="@string/total_minutes"
+                                    android:textColor="@color/gray"
+                                    android:textSize="11sp" />
+
+                                <com.b4itravel.app.customview.textview.TextViewBold
+                                    android:id="@+id/tvTotalVoice"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="0 mins"
+                                    android:textColor="@color/black"
+                                    android:textSize="13sp" />
+
+                                <com.b4itravel.app.customview.textview.TextViewRegular
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/_4sdp"
+                                    android:text="@string/expiry_date"
+                                    android:textColor="@color/gray"
+                                    android:textSize="11sp" />
+
+                                <com.b4itravel.app.customview.textview.TextViewBold
+                                    android:id="@+id/tvVoiceExpiry"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="February 14, 2026"
+                                    android:textColor="@color/black"
+                                    android:textSize="12sp" />
+                            </LinearLayout>
+                        </androidx.cardview.widget.CardView>
+
+                        <!-- Card 3: SMS Usage -->
+                        <androidx.cardview.widget.CardView
+                            android:id="@+id/cvTextUsage"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/_6sdp"
+                            app:cardBackgroundColor="@color/white"
+                            app:cardCornerRadius="@dimen/_7sdp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_horizontal"
+                                android:orientation="vertical"
+                                android:padding="@dimen/_12sdp">
+
+                                <ImageView
+                                    android:id="@+id/ivTextIcon"
+                                    android:layout_width="@dimen/_28sdp"
+                                    android:layout_height="@dimen/_28sdp"
+                                    android:contentDescription="@string/remaining_texts"
+                                    android:src="@drawable/ic_mail" />
+
+                                <com.b4itravel.app.customview.textview.TextViewBold
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/_4sdp"
+                                    android:text="@string/remaining_texts"
+                                    android:textColor="@color/gray"
+                                    android:textSize="12sp" />
+
+                                <com.b4itravel.app.customview.textview.TextViewBold
+                                    android:id="@+id/tvRemainingText"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="0 texts"
+                                    android:textColor="@color/black"
+                                    android:textSize="16sp" />
+
+                                <com.b4itravel.app.customview.textview.TextViewRegular
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/_4sdp"
+                                    android:text="@string/used_texts"
+                                    android:textColor="@color/gray"
+                                    android:textSize="11sp" />
+
+                                <com.b4itravel.app.customview.textview.TextViewBold
+                                    android:id="@+id/tvUsedText"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="0 texts"
+                                    android:textColor="@color/black"
+                                    android:textSize="13sp" />
+
+                                <com.b4itravel.app.customview.textview.TextViewRegular
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/_4sdp"
+                                    android:text="@string/total_texts"
+                                    android:textColor="@color/gray"
+                                    android:textSize="11sp" />
+
+                                <com.b4itravel.app.customview.textview.TextViewBold
+                                    android:id="@+id/tvTotalText"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="0 texts"
+                                    android:textColor="@color/black"
+                                    android:textSize="13sp" />
+
+                                <com.b4itravel.app.customview.textview.TextViewRegular
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/_4sdp"
+                                    android:text="@string/expiry_date"
+                                    android:textColor="@color/gray"
+                                    android:textSize="11sp" />
+
+                                <com.b4itravel.app.customview.textview.TextViewBold
+                                    android:id="@+id/tvTextExpiry"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="February 14, 2026"
+                                    android:textColor="@color/black"
+                                    android:textSize="12sp" />
+                            </LinearLayout>
+                        </androidx.cardview.widget.CardView>
+
+                        <!-- Buy Top-Up Packages Section Header -->
+                        <com.b4itravel.app.customview.textview.TextViewBold
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center_horizontal"
+                            android:layout_marginVertical="@dimen/_12sdp"
+                            android:text="@string/buy_top_up_packages"
+                            android:textColor="@color/black"
+                            android:textSize="18sp" />
+
+                        <!-- Grid / List of Top-Up Package Cards -->
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/rvTopUpPackages"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:nestedScrollingEnabled="false" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+            </androidx.core.widget.NestedScrollView>
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+    </LinearLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
