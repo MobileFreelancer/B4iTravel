@@ -48,8 +48,8 @@ public class PurchasedTopUpAdapter extends RecyclerView.Adapter<PurchasedTopUpAd
 
         holder.tvPurchasedPackageName.setText(item.packageName);
         holder.tvPurchasedStatus.setText(item.status);
-        holder.tvPurchasedDate.setText(String.format("Purchased: %s", item.purchaseDate));
-        holder.tvPurchasedOrderNo.setText(String.format("Order: %s", item.orderNumber));
+        holder.tvPurchasedDate.setText(activity.getString(R.string.purchased_date_format, item.purchaseDate));
+        holder.tvPurchasedOrderNo.setText(activity.getString(R.string.purchased_order_format, item.orderNumber));
 
         if ("Completed".equalsIgnoreCase(item.status) || "Active".equalsIgnoreCase(item.status)) {
             holder.tvPurchasedStatus.setBackgroundColor(ContextCompat.getColor(activity, R.color.green));

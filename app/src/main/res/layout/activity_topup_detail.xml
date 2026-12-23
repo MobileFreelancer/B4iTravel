@@ -50,7 +50,7 @@
                         <com.b4itravel.app.customview.textview.TextViewBold
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Target eSIM &amp; ICCID"
+                            android:text="@string/target_esim_iccid"
                             android:textColor="@color/black"
                             android:textSize="13sp" />
 
@@ -175,7 +175,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Data Allowance:"
+                                android:text="@string/total_data"
                                 android:textColor="@color/gray"
                                 android:textSize="12sp" />
 
@@ -183,7 +183,6 @@
                                 android:id="@+id/tvSummaryData"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="2 GB"
                                 android:textColor="@color/black"
                                 android:textSize="12sp" />
                         </LinearLayout>
@@ -198,7 +197,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Validity Period:"
+                                android:text="@string/expiry_date"
                                 android:textColor="@color/gray"
                                 android:textSize="12sp" />
 
@@ -206,7 +205,6 @@
                                 android:id="@+id/tvSummaryValidity"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="15 days"
                                 android:textColor="@color/black"
                                 android:textSize="12sp" />
                         </LinearLayout>
@@ -221,7 +219,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Total:"
+                                android:text="@string/total_amount"
                                 android:textColor="@color/black"
                                 android:textSize="14sp" />
 

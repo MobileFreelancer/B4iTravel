@@ -112,7 +112,7 @@ public class TopUpDetailActivity extends BaseActivity {
             @Override
             public void onSuccess(String checkoutUrl) {
                 dismissProgress();
-                Toast.makeText(TopUpDetailActivity.this, "Top-Up cart prepared successfully!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(TopUpDetailActivity.this, getString(R.string.topup_cart_prepared_successfully), Toast.LENGTH_SHORT).show();
 
                 // Launch TopUpStatusActivity
                 Intent intent = new Intent(TopUpDetailActivity.this, TopUpStatusActivity.class);

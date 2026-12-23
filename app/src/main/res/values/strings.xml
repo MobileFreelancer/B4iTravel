@@ -537,9 +537,6 @@
 
     <string name="sign_out_success">Sign out Successfully</string>
     <string name="your_data_deleted_by_admin">Your Data Was Succesfully Removed by Admin</string>
-    <string name="ciyashoplogo">CiyashopLogo</string>
-    <string name="pinterest">Pinterest</string>
-    <string name="ciyashop">CiyaShop</string>
 
     <!-- Airalo eSIM Integration -->
     <string name="my_esims">My eSIMs</string>
@@ -553,7 +550,7 @@
     <string name="apn_value">APN Value:</string>
     <string name="apn_type">APN Type:</string>
     <string name="operator_info">Operator Info:</string>
-    <string name="qr_code">QR Code:</string>
+    <string name="install_with_qr_code">Install with QR code</string>
     <string name="qr_code_installation">QR Code Installation:</string>
     <string name="manual_installation">Manual Installation:</string>
     <string name="install_directly">Install directly on your device</string>
@@ -586,5 +583,34 @@
     <string name="topup_cancelled">Top-Up Purchase Cancelled</string>
     <string name="back_to_my_esims">Back to My eSIMs</string>
     <string name="retry">Retry</string>
+    <string name="ciyashoplogo" translatable="false">CiyashopLogo</string>
+    <string name="pinterest" translatable="false">Pinterest</string>
+    <string name="ciyashop" translatable="false">CiyaShop</string>
+    <string name="target_esim_iccid">Target eSIM &amp; ICCID</string>
+    <string name="open_instructions_note">Open instructions or link on your device receiving the eSIM.</string>
+    <string name="operator_info_unavailable">Operator information not available.</string>
+    <string name="qr_scan_note">To activate your eSIM, scan the QR code on your eSIM compatible device:</string>
+    <string name="manual_setup_note">To activate the eSIM manually on your eSIM capable device:</string>
+    <string name="direct_install_note">To install eSIM directly, please use the QR code or Manual installation steps below.</string>
+    <string name="esim_info_not_available">eSIM information not available.</string>
+    <string name="not_available">Not available</string>
+    <string name="not_applicable">N/A</string>
+    <string name="please_enter_iccid">Please enter an ICCID.</string>
+    <string name="please_login_to_view_esims">Please login to view your eSIMs.</string>
+    <string name="sim_title_format">SIM #%d</string>
+    <string name="data_label_format">Data: %s</string>
+    <string name="validity_label_format">Validity: %s</string>
+    <string name="order_title_format">Order #%s - %s</string>
+    <string name="purchased_date_format">Purchased: %s</string>
+    <string name="purchased_order_format">Order: %s</string>
+    <string name="topup_cart_prepared_successfully">Top-Up cart prepared successfully!</string>
+    <string name="operator_prefix">Operator: %s</string>
+    <string name="networks_prefix">Networks: %s</string>
+    <string name="countries_prefix">Countries: %s</string>
+    <string name="technology_prefix">Technology: %s</string>
+    <string name="topup_failed_default_msg">Unable to complete top-up purchase.</string>
+    <string name="topup_pending_default_msg">Payment processing. Airalo provisioning in progress&#8230;</string>
+    <string name="topup_success_default_msg">Top-up package successfully activated on your eSIM!</string>
+    <string name="repayment">Repayment</string>
 
 </resources>

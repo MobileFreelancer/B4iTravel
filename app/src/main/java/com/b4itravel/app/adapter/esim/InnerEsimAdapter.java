@@ -52,12 +52,12 @@ public class InnerEsimAdapter extends RecyclerView.Adapter<InnerEsimAdapter.Esim
 
         int secondColor = Color.parseColor(((BaseActivity) activity).getPreferences().getString(Constant.SECOND_COLOR, Constant.SECONDARY_COLOR));
 
-        holder.tvSimTitle.setText(String.format("SIM #%d", position + 1));
+        holder.tvSimTitle.setText(activity.getString(R.string.sim_title_format, position + 1));
         holder.tvPackageName.setText(esim.packageName);
         holder.tvIccid.setText(esim.getDisplayIccid());
         holder.tvIccid.setTextColor(secondColor);
-        holder.tvDataAllowance.setText(String.format("Data: %s", esim.dataAllowance));
-        holder.tvValidity.setText(String.format("Validity: %s", esim.validity));
+        holder.tvDataAllowance.setText(activity.getString(R.string.data_label_format, esim.dataAllowance));
+        holder.tvValidity.setText(activity.getString(R.string.validity_label_format, esim.validity));
         holder.tvStatusBadge.setText(esim.status);
 
         // Status badge background color

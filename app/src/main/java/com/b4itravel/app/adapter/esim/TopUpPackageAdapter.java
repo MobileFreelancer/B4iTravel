@@ -57,8 +57,8 @@ public class TopUpPackageAdapter extends RecyclerView.Adapter<TopUpPackageAdapte
 
         holder.tvTopUpData.setText(pkg.dataAllowance);
         holder.tvTopUpValidity.setText(pkg.validity);
-        holder.tvTopUpVoice.setText(pkg.voice != null ? pkg.voice : "N/A");
-        holder.tvTopUpText.setText(pkg.text != null ? pkg.text : "N/A");
+        holder.tvTopUpVoice.setText(pkg.voice != null ? pkg.voice : activity.getString(R.string.not_applicable));
+        holder.tvTopUpText.setText(pkg.text != null ? pkg.text : activity.getString(R.string.not_applicable));
         holder.tvTopUpPrice.setText(pkg.price);
         holder.tvTopUpPrice.setTextColor(secondColor);
 

@@ -55,7 +55,7 @@ public class EsimUsageActivity extends BaseActivity {
         binding.btnCheckBalanceSubmit.setOnClickListener(v -> {
             String enteredIccid = binding.etIccidInput.getText().toString().trim();
             if (enteredIccid.isEmpty()) {
-                Toast.makeText(this, "Please enter an ICCID.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.please_enter_iccid), Toast.LENGTH_SHORT).show();
             } else {
                 iccid = enteredIccid;
                 binding.llUsageContent.setVisibility(View.VISIBLE);
@@ -125,7 +125,7 @@ public class EsimUsageActivity extends BaseActivity {
         binding.tvRemainingData.setText(usage.remainingData != null ? usage.remainingData : "0.00 GB");
         binding.tvUsedData.setText(usage.usedData != null ? usage.usedData : "0.00 GB");
         binding.tvTotalData.setText(usage.totalData != null ? usage.totalData : "0.00 GB");
-        binding.tvDataExpiry.setText(usage.expiryDate != null ? usage.expiryDate : "N/A");
+        binding.tvDataExpiry.setText(usage.expiryDate != null ? usage.expiryDate : getString(R.string.not_applicable));
 
         // Voice Usage (Hide for data-only)
         if (usage.isDataOnly || "0 mins".equals(usage.totalVoice)) {

@@ -172,7 +172,7 @@
                                 android:layout_weight="1"
                                 android:drawablePadding="@dimen/value_5"
                                 android:gravity="start|center"
-                                android:text="Wallet"
+                                android:text="@string/my_wallet"
                                 android:textStyle="bold"
                                 android:visibility="visible"
                                 app:drawableStartCompat="@drawable/ic_money" />

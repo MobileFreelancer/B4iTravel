@@ -73,7 +73,7 @@ public class OrderEsimAdapter extends RecyclerView.Adapter<OrderEsimAdapter.Orde
     public void onBindViewHolder(@NonNull OrderViewHolder holder, int position) {
         OrderGroup group = orderGroups.get(position);
 
-        String title = String.format("Order #%s - %s", group.orderId, group.orderDate);
+        String title = activity.getString(R.string.order_title_format, group.orderId, group.orderDate);
         holder.tvOrderTitle.setText(title);
 
         holder.llEsimContainer.setVisibility(group.isExpanded ? View.VISIBLE : View.GONE);

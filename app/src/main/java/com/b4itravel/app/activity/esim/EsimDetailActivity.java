@@ -59,7 +59,7 @@ public class EsimDetailActivity extends BaseActivity {
         } else if (iccid != null && !iccid.isEmpty()) {
             loadEsimDetailsByIccid(iccid);
         } else {
-            Toast.makeText(this, "eSIM information not available.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.esim_info_not_available), Toast.LENGTH_SHORT).show();
             finish();
         }
     }
@@ -87,9 +87,9 @@ public class EsimDetailActivity extends BaseActivity {
         binding.tvPackageTitle.setText(esim.packageName);
         binding.tvDetailIccid.setText(esim.getDisplayIccid());
         binding.tvDetailIccid.setTextColor(secondColor);
-        binding.tvLpa.setText(esim.lpa != null ? esim.lpa : "Not available");
-        binding.tvMatchingId.setText(esim.matchingId != null ? esim.matchingId : "Not available");
-        binding.tvApnValue.setText(esim.apnValue != null ? esim.apnValue : "Not available");
+        binding.tvLpa.setText(esim.lpa != null ? esim.lpa : getString(R.string.not_available));
+        binding.tvMatchingId.setText(esim.matchingId != null ? esim.matchingId : getString(R.string.not_available));
+        binding.tvApnValue.setText(esim.apnValue != null ? esim.apnValue : getString(R.string.not_available));
 
         // Copy icon tinting
         binding.ivCopyIccid.setColorFilter(secondColor);
@@ -124,24 +124,24 @@ public class EsimDetailActivity extends BaseActivity {
         // Operator Info
         if (esim.operatorInfo != null) {
             StringBuilder op = new StringBuilder();
-            op.append("Operator: ").append(esim.operatorInfo.name).append("\n");
+            op.append(getString(R.string.operator_prefix, esim.operatorInfo.name)).append("\n");
             if (esim.operatorInfo.supportedNetworks != null) {
-                op.append("Networks: ").append(String.join(", ", esim.operatorInfo.supportedNetworks)).append("\n");
+                op.append(getString(R.string.networks_prefix, String.join(", ", esim.operatorInfo.supportedNetworks))).append("\n");
             }
             if (esim.operatorInfo.supportedCountries != null) {
-                op.append("Countries: ").append(String.join(", ", esim.operatorInfo.supportedCountries)).append("\n");
+                op.append(getString(R.string.countries_prefix, String.join(", ", esim.operatorInfo.supportedCountries))).append("\n");
             }
             if (esim.operatorInfo.networkTechnology != null) {
-                op.append("Technology: ").append(esim.operatorInfo.networkTechnology);
+                op.append(getString(R.string.technology_prefix, esim.operatorInfo.networkTechnology));
             }
             binding.tvOperatorDetails.setText(op.toString());
         } else {
-            binding.tvOperatorDetails.setText("Operator information not available.");
+            binding.tvOperatorDetails.setText(getString(R.string.operator_info_unavailable));
         }
 
         // QR Instructions
         if (esim.qrInstructions != null && !esim.qrInstructions.isEmpty()) {
-            StringBuilder sb = new StringBuilder("To activate your eSIM, scan the QR code on your eSIM compatible device:\n");
+            StringBuilder sb = new StringBuilder(getString(R.string.qr_scan_note)).append("\n");
             for (int i = 0; i < esim.qrInstructions.size(); i++) {
                 sb.append(i + 1).append(". ").append(esim.qrInstructions.get(i)).append("\n");
             }
@@ -150,7 +150,7 @@ public class EsimDetailActivity extends BaseActivity {
 
         // Manual Instructions
         if (esim.manualInstructions != null && !esim.manualInstructions.isEmpty()) {
-            StringBuilder sb = new StringBuilder("To activate the eSIM manually on your eSIM capable device:\n");
+            StringBuilder sb = new StringBuilder(getString(R.string.manual_setup_note)).append("\n");
             for (int i = 0; i < esim.manualInstructions.size(); i++) {
                 sb.append(i + 1).append(". ").append(esim.manualInstructions.get(i)).append("\n");
             }
@@ -172,7 +172,7 @@ public class EsimDetailActivity extends BaseActivity {
 
         // Install Directly button
         binding.btnInstallDirectly.setOnClickListener(v ->
-                Toast.makeText(this, "To install eSIM directly, please use the QR code or Manual installation steps below.", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, getString(R.string.direct_install_note), Toast.LENGTH_LONG).show()
         );
 
         // Top Up Button

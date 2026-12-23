@@ -42,7 +42,7 @@ public class MyEsimsActivity extends BaseActivity {
 
         // Section 6: Authentication & Guest check
         if (customerId == null || customerId.isEmpty()) {
-            Toast.makeText(this, "Please login to view your eSIMs.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.please_login_to_view_esims), Toast.LENGTH_SHORT).show();
             Intent intent = new Intent(this, LogInActivity.class);
             startActivity(intent);
             finish();

@@ -89,24 +89,24 @@ public class TopUpStatusActivity extends BaseActivity {
             binding.ivStatusIcon.setImageResource(R.drawable.ic_close);
             binding.ivStatusIcon.setColorFilter(ContextCompat.getColor(this, R.color.red));
             binding.tvStatusTitle.setText(getString(R.string.topup_failed));
-            binding.tvStatusMessage.setText(order.statusMessage != null ? order.statusMessage : "Unable to complete top-up purchase.");
+            binding.tvStatusMessage.setText(order.statusMessage != null ? order.statusMessage : getString(R.string.topup_failed_default_msg));
             binding.btnBackToEsims.setText(getString(R.string.retry));
         } else if ("pending".equalsIgnoreCase(statusType) || "Pending".equalsIgnoreCase(order.provisioningStatus)) {
             binding.ivStatusIcon.setImageResource(R.drawable.ic_money);
             binding.ivStatusIcon.setColorFilter(ContextCompat.getColor(this, R.color.yello));
             binding.tvStatusTitle.setText(getString(R.string.topup_pending));
-            binding.tvStatusMessage.setText(order.statusMessage != null ? order.statusMessage : "Payment processing. Airalo provisioning in progress...");
+            binding.tvStatusMessage.setText(order.statusMessage != null ? order.statusMessage : getString(R.string.topup_pending_default_msg));
         } else if ("cancelled".equalsIgnoreCase(statusType)) {
             binding.ivStatusIcon.setImageResource(R.drawable.ic_close);
             binding.ivStatusIcon.setColorFilter(ContextCompat.getColor(this, R.color.gray_dark));
             binding.tvStatusTitle.setText(getString(R.string.topup_cancelled));
-            binding.tvStatusMessage.setText("Checkout was cancelled.");
+            binding.tvStatusMessage.setText(getString(R.string.topup_cancelled));
         } else {
             // Success state
             binding.ivStatusIcon.setImageResource(R.drawable.ic_check);
             binding.ivStatusIcon.setColorFilter(ContextCompat.getColor(this, R.color.green));
             binding.tvStatusTitle.setText(getString(R.string.topup_successful));
-            binding.tvStatusMessage.setText(order.statusMessage != null ? order.statusMessage : "Top-up package successfully activated on your eSIM!");
+            binding.tvStatusMessage.setText(order.statusMessage != null ? order.statusMessage : getString(R.string.topup_success_default_msg));
         }
     }
 }

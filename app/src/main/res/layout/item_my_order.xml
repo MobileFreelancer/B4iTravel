@@ -184,7 +184,7 @@
                             android:paddingTop="@dimen/_3sdp"
                             android:paddingRight="@dimen/_10sdp"
                             android:paddingBottom="@dimen/_3sdp"
-                            android:text="Repayment"
+                            android:text="@string/repayment"
                             android:visibility="gone" />
 
                     </LinearLayout>
