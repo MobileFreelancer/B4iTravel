@@ -423,4 +423,10 @@
     <string name="topup_pending_default_msg">Behandlar betalning. Konfiguration pågår&#8230;</string>
     <string name="topup_success_default_msg">Laddningspaketet aktiverades på din eSIM!</string>
     <string name="repayment">Återbetalning</string>
+    <string name="install_on_android">Installera på Android</string>
+    <string name="install_on_ios">Installera på iOS</string>
+    <string name="tab_data">Data</string>
+    <string name="tab_voice">Röst</string>
+    <string name="tab_sms">SMS</string>
+    <string name="check_balance_and_topup">Kontrollera saldo &amp; ladda på</string>
 </resources>

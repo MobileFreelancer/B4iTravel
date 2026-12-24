@@ -411,4 +411,10 @@
     <string name="topup_pending_default_msg">Обработка платежа. Выполняется подготовка&#8230;</string>
     <string name="topup_success_default_msg">Пакет пополнения успешно активирован на вашей eSIM!</string>
     <string name="repayment">Повторный платеж</string>
+    <string name="install_on_android">Установить на Android</string>
+    <string name="install_on_ios">Установить на iOS</string>
+    <string name="tab_data">Данные</string>
+    <string name="tab_voice">Звонки</string>
+    <string name="tab_sms">SMS</string>
+    <string name="check_balance_and_topup">Проверить баланс и пополнить</string>
 </resources>

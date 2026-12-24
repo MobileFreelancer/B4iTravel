@@ -418,4 +418,10 @@
     <string name="topup_pending_default_msg">決済処理中。プロビジョニングを実行しています&#8230;</string>
     <string name="topup_success_default_msg">チャージパッケージが eSIM に正常に有効化されました！</string>
     <string name="repayment">再支払い</string>
+    <string name="install_on_android">Android にインストール</string>
+    <string name="install_on_ios">iOS にインストール</string>
+    <string name="tab_data">データ</string>
+    <string name="tab_voice">通話</string>
+    <string name="tab_sms">SMS</string>
+    <string name="check_balance_and_topup">残高確認＆チャージ</string>
 </resources>

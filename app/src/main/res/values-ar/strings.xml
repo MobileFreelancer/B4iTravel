@@ -395,4 +395,10 @@
     <string name="topup_pending_default_msg">جاري معالجة الدفع والتجهيز&#8230;</string>
     <string name="topup_success_default_msg">تم تفعيل باقة الشحن بنجاح على شريحة eSIM!</string>
     <string name="repayment">إعادة السداد</string>
+    <string name="install_on_android">التثبيت على Android</string>
+    <string name="install_on_ios">التثبيت على iOS</string>
+    <string name="tab_data">البيانات</string>
+    <string name="tab_voice">المكالمات</string>
+    <string name="tab_sms">الرسائل</string>
+    <string name="check_balance_and_topup">التحقق من الرصيد وإعادة الشحن</string>
 </resources>

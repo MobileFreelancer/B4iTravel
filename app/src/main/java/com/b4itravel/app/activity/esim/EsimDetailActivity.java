@@ -103,10 +103,15 @@ public class EsimDetailActivity extends BaseActivity {
             DrawableCompat.setTint(wrapped, secondColor);
             binding.btnCheckBalance.setBackground(wrapped);
         }
-        if (binding.btnInstallDirectly.getBackground() != null) {
-            Drawable wrapped = DrawableCompat.wrap(binding.btnInstallDirectly.getBackground().mutate());
+        if (binding.btnInstallAndroid.getBackground() != null) {
+            Drawable wrapped = DrawableCompat.wrap(binding.btnInstallAndroid.getBackground().mutate());
             DrawableCompat.setTint(wrapped, secondColor);
-            binding.btnInstallDirectly.setBackground(wrapped);
+            binding.btnInstallAndroid.setBackground(wrapped);
+        }
+        if (binding.btnInstallIos.getBackground() != null) {
+            Drawable wrapped = DrawableCompat.wrap(binding.btnInstallIos.getBackground().mutate());
+            DrawableCompat.setTint(wrapped, secondColor);
+            binding.btnInstallIos.setBackground(wrapped);
         }
         if (binding.btnBottomTopUp.getBackground() != null) {
             Drawable wrapped = DrawableCompat.wrap(binding.btnBottomTopUp.getBackground().mutate());
@@ -170,9 +175,13 @@ public class EsimDetailActivity extends BaseActivity {
             startActivity(intent);
         });
 
-        // Install Directly button
-        binding.btnInstallDirectly.setOnClickListener(v ->
-                Toast.makeText(this, getString(R.string.direct_install_note), Toast.LENGTH_LONG).show()
+        // Separate Installation Buttons: Android & iOS
+        binding.btnInstallAndroid.setOnClickListener(v ->
+                Toast.makeText(this, getString(R.string.install_on_android) + ": " + getString(R.string.direct_install_note), Toast.LENGTH_LONG).show()
+        );
+
+        binding.btnInstallIos.setOnClickListener(v ->
+                Toast.makeText(this, getString(R.string.install_on_ios) + ": " + getString(R.string.direct_install_note), Toast.LENGTH_LONG).show()
         );
 
         // Top Up Button

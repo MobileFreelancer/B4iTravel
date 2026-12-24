@@ -417,4 +417,10 @@
     <string name="topup_pending_default_msg">Zahlung wird verarbeitet. Bereitstellung läuft&#8230;</string>
     <string name="topup_success_default_msg">Aufladepaket erfolgreich auf Ihrer eSIM aktiviert!</string>
     <string name="repayment">Rückzahlung</string>
+    <string name="install_on_android">Auf Android installieren</string>
+    <string name="install_on_ios">Auf iOS installieren</string>
+    <string name="tab_data">Daten</string>
+    <string name="tab_voice">Sprache</string>
+    <string name="tab_sms">SMS</string>
+    <string name="check_balance_and_topup">Guthaben &amp; Aufladung</string>
 </resources>

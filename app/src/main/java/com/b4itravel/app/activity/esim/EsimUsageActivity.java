@@ -18,6 +18,7 @@ import com.b4itravel.app.repository.esim.EsimRepository;
 import com.b4itravel.app.repository.esim.EsimRepositoryProvider;
 import com.b4itravel.app.utils.BaseActivity;
 import com.b4itravel.app.utils.Constant;
+import com.google.android.material.tabs.TabLayout;
 
 import java.util.List;
 
@@ -36,7 +37,8 @@ public class EsimUsageActivity extends BaseActivity {
 
         setToolbarTheme();
         setScreenLayoutDirection();
-        settvTitle(getString(R.string.usage));
+        // Title: Check Balance & Top-Up
+        settvTitle(getString(R.string.check_balance_and_topup));
         showBackButton();
 
         applyDynamicThemeColors();
@@ -51,6 +53,7 @@ public class EsimUsageActivity extends BaseActivity {
         }
 
         setupTopUpRecyclerView();
+        setupTabListener();
 
         binding.btnCheckBalanceSubmit.setOnClickListener(v -> {
             String enteredIccid = binding.etIccidInput.getText().toString().trim();
@@ -73,7 +76,7 @@ public class EsimUsageActivity extends BaseActivity {
             }
         });
 
-        // Requirement 3: Check Balance Flow visibility
+        // Check Balance Flow visibility
         if (iccid != null && !iccid.isEmpty()) {
             binding.etIccidInput.setText(iccid);
             binding.llUsageContent.setVisibility(View.VISIBLE);
@@ -87,10 +90,6 @@ public class EsimUsageActivity extends BaseActivity {
     private void applyDynamicThemeColors() {
         int secondColor = Color.parseColor(getPreferences().getString(Constant.SECOND_COLOR, Constant.SECONDARY_COLOR));
 
-        binding.ivDataIcon.setColorFilter(secondColor);
-        binding.ivVoiceIcon.setColorFilter(secondColor);
-        binding.ivTextIcon.setColorFilter(secondColor);
-
         if (binding.btnCheckBalanceSubmit.getBackground() != null) {
             Drawable wrapped = DrawableCompat.wrap(binding.btnCheckBalanceSubmit.getBackground().mutate());
             DrawableCompat.setTint(wrapped, secondColor);
@@ -102,6 +101,34 @@ public class EsimUsageActivity extends BaseActivity {
         topUpAdapter = new TopUpPackageAdapter(this, iccid);
         binding.rvTopUpPackages.setLayoutManager(new GridLayoutManager(this, 2));
         binding.rvTopUpPackages.setAdapter(topUpAdapter);
+    }
+
+    private void setupTabListener() {
+        binding.tabUsage.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
+            @Override
+            public void onTabSelected(TabLayout.Tab tab) {
+                scrollToCard(tab.getPosition());
+            }
+
+            @Override
+            public void onTabUnselected(TabLayout.Tab tab) {
+            }
+
+            @Override
+            public void onTabReselected(TabLayout.Tab tab) {
+                scrollToCard(tab.getPosition());
+            }
+        });
+    }
+
+    private void scrollToCard(int position) {
+        if (position == 0 && binding.cvDataUsage != null) {
+            binding.nsvUsage.post(() -> binding.nsvUsage.smoothScrollTo(0, binding.cvDataUsage.getTop()));
+        } else if (position == 1 && binding.cvVoiceUsage != null) {
+            binding.nsvUsage.post(() -> binding.nsvUsage.smoothScrollTo(0, binding.cvVoiceUsage.getTop()));
+        } else if (position == 2 && binding.cvTextUsage != null) {
+            binding.nsvUsage.post(() -> binding.nsvUsage.smoothScrollTo(0, binding.cvTextUsage.getTop()));
+        }
     }
 
     private void loadUsageData(String targetIccid) {
@@ -121,32 +148,62 @@ public class EsimUsageActivity extends BaseActivity {
     }
 
     private void displayUsage(EsimUsageModel usage) {
-        // Data Usage
+        // Setup Mobile TabBar dynamically
+        binding.tabUsage.removeAllTabs();
+
+        binding.tabUsage.addTab(binding.tabUsage.newTab().setText(R.string.tab_data));
+
+        boolean hasVoice = !usage.isDataOnly && !"0 mins".equals(usage.totalVoice) && usage.totalVoice != null && !usage.totalVoice.isEmpty();
+        boolean hasSMS = !usage.isDataOnly && !"0 texts".equals(usage.totalText) && usage.totalText != null && !usage.totalText.isEmpty();
+
+        if (hasVoice) {
+            binding.tabUsage.addTab(binding.tabUsage.newTab().setText(R.string.tab_voice));
+            binding.cvVoiceUsage.setVisibility(View.VISIBLE);
+        } else {
+            binding.cvVoiceUsage.setVisibility(View.GONE);
+        }
+
+        if (hasSMS) {
+            binding.tabUsage.addTab(binding.tabUsage.newTab().setText(R.string.tab_sms));
+            binding.cvTextUsage.setVisibility(View.VISIBLE);
+        } else {
+            binding.cvTextUsage.setVisibility(View.GONE);
+        }
+
+        // Always show Data Usage Card
+        binding.cvDataUsage.setVisibility(View.VISIBLE);
+
+        // Hide TabBar if data-only
+        if (!hasVoice && !hasSMS) {
+            binding.tabUsage.setVisibility(View.GONE);
+        } else {
+            binding.tabUsage.setVisibility(View.VISIBLE);
+        }
+
+        // 1. Data Usage Card (Orange #EE6C37)
         binding.tvRemainingData.setText(usage.remainingData != null ? usage.remainingData : "0.00 GB");
         binding.tvUsedData.setText(usage.usedData != null ? usage.usedData : "0.00 GB");
         binding.tvTotalData.setText(usage.totalData != null ? usage.totalData : "0.00 GB");
         binding.tvDataExpiry.setText(usage.expiryDate != null ? usage.expiryDate : getString(R.string.not_applicable));
 
-        // Voice Usage (Hide for data-only)
-        if (usage.isDataOnly || "0 mins".equals(usage.totalVoice)) {
-            binding.cvVoiceUsage.setVisibility(View.GONE);
-        } else {
-            binding.cvVoiceUsage.setVisibility(View.VISIBLE);
-            binding.tvRemainingVoice.setText(usage.remainingVoice);
-            binding.tvUsedVoice.setText(usage.usedVoice);
-            binding.tvTotalVoice.setText(usage.totalVoice);
-            binding.tvVoiceExpiry.setText(usage.expiryDate);
-        }
+        // 2. Voice Usage Card (Red #E64A38)
+        binding.tvRemainingVoice.setText(usage.remainingVoice != null ? usage.remainingVoice : "0 mins");
+        binding.tvUsedVoice.setText(usage.usedVoice != null ? usage.usedVoice : "0 mins");
+        binding.tvTotalVoice.setText(usage.totalVoice != null ? usage.totalVoice : "0 mins");
+        binding.tvVoiceExpiry.setText(usage.expiryDate != null ? usage.expiryDate : getString(R.string.not_applicable));
 
-        // Text Usage (Hide for data-only)
-        if (usage.isDataOnly || "0 texts".equals(usage.totalText)) {
-            binding.cvTextUsage.setVisibility(View.GONE);
-        } else {
-            binding.cvTextUsage.setVisibility(View.VISIBLE);
-            binding.tvRemainingText.setText(usage.remainingText);
-            binding.tvUsedText.setText(usage.usedText);
-            binding.tvTotalText.setText(usage.totalText);
-            binding.tvTextExpiry.setText(usage.expiryDate);
+        // 3. SMS Usage Card (Yellow #F2A73B)
+        binding.tvRemainingText.setText(usage.remainingText != null ? usage.remainingText : "0 texts");
+        binding.tvUsedText.setText(usage.usedText != null ? usage.usedText : "0 texts");
+        binding.tvTotalText.setText(usage.totalText != null ? usage.totalText : "0 texts");
+        binding.tvTextExpiry.setText(usage.expiryDate != null ? usage.expiryDate : getString(R.string.not_applicable));
+
+        // Select Data Tab by default
+        if (binding.tabUsage.getTabCount() > 0) {
+            TabLayout.Tab tab = binding.tabUsage.getTabAt(0);
+            if (tab != null) {
+                tab.select();
+            }
         }
     }
 

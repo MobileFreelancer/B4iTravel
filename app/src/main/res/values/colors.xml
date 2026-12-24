@@ -49,6 +49,23 @@
 
     <color name="lightgrey">#D3D5D5</color>
 
+    <!-- Airalo eSIM Usage Colors matching Web Design -->
+    <color name="esim_pink">#C026D3</color>
+    <color name="esim_purple">#86198F</color>
+    <color name="esim_purple_light">#F5F3FF</color>
+    <color name="esim_dark_card">#27272A</color>
+    <color name="esim_dark_card_bg">#18181B</color>
+    <color name="usage_card_orange">#EE6C37</color>
+    <color name="usage_card_red">#E64A38</color>
+    <color name="usage_card_yellow">#F2A73B</color>
+    <color name="usage_orange">#EE6C37</color>
+    <color name="usage_red">#E64A38</color>
+    <color name="usage_yellow">#F2A73B</color>
+    <color name="status_active">#10B981</color>
+    <color name="status_pending">#F59E0B</color>
+    <color name="status_expired">#6B7280</color>
+    <color name="status_failed">#EF4444</color>
+
     <!-- For Country Code Picker-->
     <color name="defaultTextColor">@android:color/black</color>
 </resources>

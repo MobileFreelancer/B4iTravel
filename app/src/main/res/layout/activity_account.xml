@@ -282,6 +282,7 @@
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="@dimen/value_2"
                                     android:drawablePadding="@dimen/value_10"
+                                    android:drawableTint="#1b325e"
                                     android:gravity="start"
                                     android:padding="@dimen/_8sdp"
                                     android:text="@string/my_esims"

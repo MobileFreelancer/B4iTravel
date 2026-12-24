@@ -104,11 +104,74 @@
                             android:paddingVertical="@dimen/_8sdp"
                             android:text="@string/check_balance" />
 
+                        <!-- Install directly on device Banner (Moved ABOVE QR Code as requested) -->
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_12sdp"
+                            app:cardBackgroundColor="@color/line_gray"
+                            app:cardCornerRadius="@dimen/_4sdp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:padding="@dimen/_10sdp">
+
+                                <com.b4itravel.app.customview.textview.TextViewBold
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/install_directly"
+                                    android:textColor="@color/black"
+                                    android:textSize="14sp" />
+
+                                <!-- Separate Installation Buttons: Android & iOS -->
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/_8sdp"
+                                    android:orientation="horizontal">
+
+                                    <com.b4itravel.app.customview.textview.TextViewRegular
+                                        android:id="@+id/btnInstallAndroid"
+                                        style="@style/txt_white_small"
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginEnd="@dimen/_4sdp"
+                                        android:layout_weight="1"
+                                        android:background="@drawable/primary_round_button"
+                                        android:gravity="center"
+                                        android:paddingVertical="@dimen/_6sdp"
+                                        android:text="@string/install_on_android" />
+
+                                    <com.b4itravel.app.customview.textview.TextViewRegular
+                                        android:id="@+id/btnInstallIos"
+                                        style="@style/txt_white_small"
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="@dimen/_4sdp"
+                                        android:layout_weight="1"
+                                        android:background="@drawable/primary_round_button"
+                                        android:gravity="center"
+                                        android:paddingVertical="@dimen/_6sdp"
+                                        android:text="@string/install_on_ios" />
+                                </LinearLayout>
+
+                                <com.b4itravel.app.customview.textview.TextViewLight
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/_6sdp"
+                                    android:text="@string/open_instructions_note"
+                                    android:textColor="@color/gray"
+                                    android:textSize="11sp" />
+                            </LinearLayout>
+                        </androidx.cardview.widget.CardView>
+
                         <!-- Install with QR Code Section -->
                         <com.b4itravel.app.customview.textview.TextViewBold
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_12sdp"
+                            android:layout_marginTop="@dimen/_14sdp"
                             android:text="@string/install_with_qr_code"
                             android:textColor="@color/black"
                             android:textSize="14sp" />
@@ -241,49 +304,6 @@
                             android:padding="@dimen/_8sdp"
                             android:textColor="@color/black"
                             android:textSize="12sp" />
-
-                        <!-- Install directly on device Banner -->
-                        <androidx.cardview.widget.CardView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_12sdp"
-                            app:cardBackgroundColor="@color/line_gray"
-                            app:cardCornerRadius="@dimen/_4sdp">
-
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:orientation="vertical"
-                                android:padding="@dimen/_10sdp">
-
-                                <com.b4itravel.app.customview.textview.TextViewBold
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="@string/install_directly"
-                                    android:textColor="@color/black"
-                                    android:textSize="14sp" />
-
-                                <com.b4itravel.app.customview.textview.TextViewRegular
-                                    android:id="@+id/btnInstallDirectly"
-                                    style="@style/txt_white_small"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginTop="@dimen/_6sdp"
-                                    android:background="@drawable/primary_round_button"
-                                    android:gravity="center"
-                                    android:paddingHorizontal="@dimen/_12sdp"
-                                    android:paddingVertical="@dimen/_6sdp"
-                                    android:text="@string/install_on_device" />
-
-                                <com.b4itravel.app.customview.textview.TextViewLight
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginTop="@dimen/_4sdp"
-                                    android:text="@string/open_instructions_note"
-                                    android:textColor="@color/gray"
-                                    android:textSize="11sp" />
-                            </LinearLayout>
-                        </androidx.cardview.widget.CardView>
 
                         <!-- QR Code Installation Instructions -->
                         <com.b4itravel.app.customview.textview.TextViewBold

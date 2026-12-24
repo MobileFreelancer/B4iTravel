@@ -603,6 +603,12 @@
     <string name="order_title_format">Order #%s - %s</string>
     <string name="purchased_date_format">Purchased: %s</string>
     <string name="purchased_order_format">Order: %s</string>
+    <string name="install_on_android">Install on Android</string>
+    <string name="install_on_ios">Install on iOS</string>
+    <string name="tab_data">Data</string>
+    <string name="tab_voice">Voice</string>
+    <string name="tab_sms">SMS</string>
+    <string name="check_balance_and_topup">Check Balance &amp; Top-Up</string>
     <string name="topup_cart_prepared_successfully">Top-Up cart prepared successfully!</string>
     <string name="operator_prefix">Operator: %s</string>
     <string name="networks_prefix">Networks: %s</string>
@@ -612,5 +618,4 @@
     <string name="topup_pending_default_msg">Payment processing. Airalo provisioning in progress&#8230;</string>
     <string name="topup_success_default_msg">Top-up package successfully activated on your eSIM!</string>
     <string name="repayment">Repayment</string>
-
 </resources>

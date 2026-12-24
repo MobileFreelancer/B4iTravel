@@ -426,4 +426,10 @@
     <string name="topup_pending_default_msg">Processando pagamento. Aprovisionamento em andamento&#8230;</string>
     <string name="topup_success_default_msg">Pacote de recarga ativado com sucesso no seu eSIM!</string>
     <string name="repayment">Reembolso</string>
+    <string name="install_on_android">Instalar no Android</string>
+    <string name="install_on_ios">Instalar no iOS</string>
+    <string name="tab_data">Dados</string>
+    <string name="tab_voice">Voz</string>
+    <string name="tab_sms">SMS</string>
+    <string name="check_balance_and_topup">Verificar saldo e recarga</string>
 </resources>
