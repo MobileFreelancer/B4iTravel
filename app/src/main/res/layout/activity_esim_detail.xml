@@ -399,13 +399,14 @@
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>
 
-        <!-- Bottom Action Bar: Top Up Button -->
+        <!-- Bottom Action Bar: Top Up Button hidden for now -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/white"
             android:elevation="4dp"
-            android:padding="@dimen/_8sdp">
+            android:padding="@dimen/_8sdp"
+            android:visibility="gone">
 
             <com.b4itravel.app.customview.textview.TextViewRegular
                 android:id="@+id/btnBottomTopUp"

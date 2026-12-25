@@ -131,7 +131,6 @@
                 style="@style/txt_white_small"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="@dimen/_4sdp"
                 android:layout_weight="1"
                 android:background="@drawable/primary_round_button"
                 android:gravity="center"
@@ -148,7 +147,8 @@
                 android:background="@drawable/primary_round_button"
                 android:gravity="center"
                 android:paddingVertical="@dimen/_6sdp"
-                android:text="@string/top_up" />
+                android:text="@string/top_up"
+                android:visibility="gone" />
         </LinearLayout>
 
     </LinearLayout>

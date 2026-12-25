@@ -17,7 +17,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.b4itravel.app.R;
 import com.b4itravel.app.activity.esim.EsimDetailActivity;
 import com.b4itravel.app.activity.esim.EsimUsageActivity;
-import com.b4itravel.app.activity.esim.TopUpDetailActivity;
 import com.b4itravel.app.model.esim.EsimModel;
 import com.b4itravel.app.utils.BaseActivity;
 import com.b4itravel.app.utils.Constant;
@@ -98,11 +97,7 @@ public class InnerEsimAdapter extends RecyclerView.Adapter<InnerEsimAdapter.Esim
             DrawableCompat.setTint(wrappedDrawable, secondColor);
             holder.btnViewDetails.setBackground(wrappedDrawable);
         }
-        if (holder.btnTopUp.getBackground() != null) {
-            Drawable wrappedDrawable = DrawableCompat.wrap(holder.btnTopUp.getBackground().mutate());
-            DrawableCompat.setTint(wrappedDrawable, secondColor);
-            holder.btnTopUp.setBackground(wrappedDrawable);
-        }
+        holder.btnTopUp.setVisibility(View.GONE);
 
         // Check Balance Click
         holder.btnCheckBalance.setOnClickListener(v -> {
@@ -119,18 +114,6 @@ public class InnerEsimAdapter extends RecyclerView.Adapter<InnerEsimAdapter.Esim
             activity.startActivity(intent);
         });
 
-        // Top Up Click
-        if (esim.isTopUpEligible) {
-            holder.btnTopUp.setVisibility(View.VISIBLE);
-            holder.btnTopUp.setOnClickListener(v -> {
-                Intent intent = new Intent(activity, TopUpDetailActivity.class);
-                intent.putExtra("iccid", esim.id);
-                intent.putExtra("esim", esim);
-                activity.startActivity(intent);
-            });
-        } else {
-            holder.btnTopUp.setVisibility(View.GONE);
-        }
     }
 
     @Override

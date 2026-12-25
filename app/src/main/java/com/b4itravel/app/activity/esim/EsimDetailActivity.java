@@ -136,11 +136,7 @@ public class EsimDetailActivity extends BaseActivity {
             DrawableCompat.setTint(wrapped, secondColor);
             binding.btnInstallIos.setBackground(wrapped);
         }
-        if (binding.btnBottomTopUp.getBackground() != null) {
-            Drawable wrapped = DrawableCompat.wrap(binding.btnBottomTopUp.getBackground().mutate());
-            DrawableCompat.setTint(wrapped, secondColor);
-            binding.btnBottomTopUp.setBackground(wrapped);
-        }
+        binding.btnBottomTopUp.setVisibility(View.GONE);
 
         loadQrCode(esim.qrCodeUrl);
 
@@ -203,19 +199,7 @@ public class EsimDetailActivity extends BaseActivity {
 
         binding.btnInstallAndroid.setOnClickListener(v -> openInstallUrl(esim.installLinkAndroid));
         binding.btnInstallIos.setOnClickListener(v -> openInstallUrl(esim.installLinkIos));
-
-        // Top Up Button
-        if (esim.isTopUpEligible) {
-            binding.btnBottomTopUp.setVisibility(View.VISIBLE);
-            binding.btnBottomTopUp.setOnClickListener(v -> {
-                Intent intent = new Intent(this, TopUpDetailActivity.class);
-                intent.putExtra("iccid", esim.id);
-                intent.putExtra("esim", esim);
-                startActivity(intent);
-            });
-        } else {
-            binding.btnBottomTopUp.setVisibility(View.GONE);
-        }
+        binding.btnBottomTopUp.setVisibility(View.GONE);
 
         // Purchased Top-Ups List
         loadPurchasedTopUps(esim.iccid);
