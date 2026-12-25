@@ -425,6 +425,8 @@
     <string name="topup_failed_default_msg">Não foi possível concluir a compra de recarga.</string>
     <string name="topup_pending_default_msg">Processando pagamento. Aprovisionamento em andamento&#8230;</string>
     <string name="topup_success_default_msg">Pacote de recarga ativado com sucesso no seu eSIM!</string>
+    <string name="ready">Pronto</string>
+    <string name="details_not_available_yet">Detalhes ainda não disponíveis</string>
     <string name="repayment">Reembolso</string>
     <string name="install_on_android">Instalar no Android</string>
     <string name="install_on_ios">Instalar no iOS</string>

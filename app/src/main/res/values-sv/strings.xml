@@ -422,6 +422,8 @@
     <string name="topup_failed_default_msg">Kunde inte slutföra laddningen.</string>
     <string name="topup_pending_default_msg">Behandlar betalning. Konfiguration pågår&#8230;</string>
     <string name="topup_success_default_msg">Laddningspaketet aktiverades på din eSIM!</string>
+    <string name="ready">Klar</string>
+    <string name="details_not_available_yet">Informationen är inte tillgänglig ännu</string>
     <string name="repayment">Återbetalning</string>
     <string name="install_on_android">Installera på Android</string>
     <string name="install_on_ios">Installera på iOS</string>

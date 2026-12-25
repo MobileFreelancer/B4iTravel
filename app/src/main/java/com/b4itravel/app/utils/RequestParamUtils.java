@@ -43,6 +43,8 @@ public class RequestParamUtils {
 
     public static final String CurrencyText = "Currency_text";
 
+    public static final String AUTH_KEY = "auth_key";
+
     public static final String ID = "id";
 
     public static final String PASSWORD = "password";

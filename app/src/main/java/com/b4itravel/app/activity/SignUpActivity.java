@@ -150,6 +150,9 @@ public class SignUpActivity extends BaseActivity implements OnResponseListner {
                                 pre.putString(RequestParamUtils.CUSTOMER, "");
                                 pre.putString(RequestParamUtils.ID, loginRider.user.id + "");
                                 pre.putString(RequestParamUtils.PASSWORD, binding.etPass.getText().toString());
+                                if (loginRider.cookie != null && !loginRider.cookie.isEmpty()) {
+                                    pre.putString(RequestParamUtils.AUTH_KEY, loginRider.cookie);
+                                }
                                 pre.apply();
 
                                 new SyncWishList(SignUpActivity.this).syncWishList(getPreferences().getString(RequestParamUtils.ID, ""), false);

@@ -420,6 +420,8 @@
     <string name="topup_failed_default_msg">Impossible de terminer l\'achat de recharge.</string>
     <string name="topup_pending_default_msg">Traitement du paiement. Approvisionnement en cours&#8230;</string>
     <string name="topup_success_default_msg">Forfait de recharge activé avec succès sur votre eSIM !</string>
+    <string name="ready">Prêt</string>
+    <string name="details_not_available_yet">Détails pas encore disponibles</string>
     <string name="repayment">Remboursement</string>
     <string name="install_on_android">Installer sur Android</string>
     <string name="install_on_ios">Installer sur iOS</string>

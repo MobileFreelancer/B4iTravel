@@ -56,6 +56,10 @@ public class EsimDetailActivity extends BaseActivity {
 
         if (esimModel != null) {
             displayEsimDetails(esimModel);
+            String targetRef = esimModel.id != null ? esimModel.id : esimModel.iccid;
+            if (targetRef != null && !targetRef.isEmpty()) {
+                loadEsimDetailsByIccid(targetRef);
+            }
         } else if (iccid != null && !iccid.isEmpty()) {
             loadEsimDetailsByIccid(iccid);
         } else {

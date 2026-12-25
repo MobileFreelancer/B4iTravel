@@ -417,6 +417,8 @@
     <string name="topup_failed_default_msg">チャージの購入を完了できませんでした。</string>
     <string name="topup_pending_default_msg">決済処理中。プロビジョニングを実行しています&#8230;</string>
     <string name="topup_success_default_msg">チャージパッケージが eSIM に正常に有効化されました！</string>
+    <string name="ready">準備完了</string>
+    <string name="details_not_available_yet">詳細はまだ利用できません</string>
     <string name="repayment">再支払い</string>
     <string name="install_on_android">Android にインストール</string>
     <string name="install_on_ios">iOS にインストール</string>

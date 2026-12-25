@@ -445,8 +445,7 @@ public class Utils {
         SharedPreferences.Editor editor = PreferenceManager.getDefaultSharedPreferences(c).edit();
         editor.clear();
         editor.apply();
-//        FacebookSdk.sdkInitialize(c);
-//        LoginManager.getInstance().logOut();
+        c.getSharedPreferences(Constant.MyPREFERENCES, Context.MODE_PRIVATE).edit().clear().apply();
     }
 
 

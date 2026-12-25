@@ -39,8 +39,10 @@
 
                     <!-- Enter ICCID Section -->
                     <androidx.cardview.widget.CardView
+                        android:id="@+id/cvEnterIccid"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:visibility="gone"
                         app:cardBackgroundColor="@color/white"
                         app:cardCornerRadius="@dimen/_7sdp"
                         app:cardElevation="1dp">

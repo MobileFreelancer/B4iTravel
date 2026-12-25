@@ -54,23 +54,37 @@ public class InnerEsimAdapter extends RecyclerView.Adapter<InnerEsimAdapter.Esim
 
         holder.tvSimTitle.setText(activity.getString(R.string.sim_title_format, position + 1));
         holder.tvPackageName.setText(esim.packageName);
-        holder.tvIccid.setText(esim.getDisplayIccid());
-        holder.tvIccid.setTextColor(secondColor);
-        holder.tvDataAllowance.setText(activity.getString(R.string.data_label_format, esim.dataAllowance));
-        holder.tvValidity.setText(activity.getString(R.string.validity_label_format, esim.validity));
-        holder.tvStatusBadge.setText(esim.status);
 
-        // Status badge background color
-        if ("Active".equalsIgnoreCase(esim.status)) {
-            holder.tvStatusBadge.setBackgroundColor(ContextCompat.getColor(activity, R.color.green));
-        } else if ("Pending".equalsIgnoreCase(esim.status)) {
-            holder.tvStatusBadge.setBackgroundColor(ContextCompat.getColor(activity, R.color.yello));
-        } else if ("Expired".equalsIgnoreCase(esim.status)) {
-            holder.tvStatusBadge.setBackgroundColor(ContextCompat.getColor(activity, R.color.gray_dark));
-        } else if ("Failed".equalsIgnoreCase(esim.status)) {
-            holder.tvStatusBadge.setBackgroundColor(ContextCompat.getColor(activity, R.color.red));
+        if (esim.getDisplayIccid() != null && !esim.getDisplayIccid().isEmpty()) {
+            holder.tvIccid.setVisibility(View.VISIBLE);
+            holder.tvIccid.setText(esim.getDisplayIccid());
+            holder.tvIccid.setTextColor(secondColor);
         } else {
-            holder.tvStatusBadge.setBackgroundColor(secondColor);
+            holder.tvIccid.setVisibility(View.GONE);
+        }
+
+        if (esim.dataAllowance != null && !esim.dataAllowance.isEmpty()) {
+            holder.tvDataAllowance.setVisibility(View.VISIBLE);
+            holder.tvDataAllowance.setText(activity.getString(R.string.data_label_format, esim.dataAllowance));
+        } else {
+            holder.tvDataAllowance.setVisibility(View.GONE);
+        }
+
+        if (esim.validity != null && !esim.validity.isEmpty()) {
+            holder.tvValidity.setVisibility(View.VISIBLE);
+            holder.tvValidity.setText(activity.getString(R.string.validity_label_format, esim.validity));
+        } else {
+            holder.tvValidity.setVisibility(View.GONE);
+        }
+
+        if (esim.isTopUpEligible) {
+            holder.tvStatusBadge.setText(activity.getString(R.string.ready));
+            holder.tvStatusBadge.setBackgroundColor(ContextCompat.getColor(activity, R.color.green));
+            holder.btnCheckBalance.setVisibility(View.VISIBLE);
+        } else {
+            holder.tvStatusBadge.setText(activity.getString(R.string.details_not_available_yet));
+            holder.tvStatusBadge.setBackgroundColor(ContextCompat.getColor(activity, R.color.gray_dark));
+            holder.btnCheckBalance.setVisibility(View.GONE);
         }
 
         // Tint Action Buttons

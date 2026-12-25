@@ -79,10 +79,12 @@ public class EsimUsageActivity extends BaseActivity {
         // Check Balance Flow visibility
         if (iccid != null && !iccid.isEmpty()) {
             binding.etIccidInput.setText(iccid);
+            binding.cvEnterIccid.setVisibility(View.GONE);
             binding.llUsageContent.setVisibility(View.VISIBLE);
             loadUsageData(iccid);
             loadTopUpPackages(iccid);
         } else {
+            binding.cvEnterIccid.setVisibility(View.VISIBLE);
             binding.llUsageContent.setVisibility(View.GONE);
         }
     }

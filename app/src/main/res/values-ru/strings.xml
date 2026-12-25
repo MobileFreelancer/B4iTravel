@@ -410,6 +410,8 @@
     <string name="topup_failed_default_msg">Не удалось завершить покупку пополнения.</string>
     <string name="topup_pending_default_msg">Обработка платежа. Выполняется подготовка&#8230;</string>
     <string name="topup_success_default_msg">Пакет пополнения успешно активирован на вашей eSIM!</string>
+    <string name="ready">Готово</string>
+    <string name="details_not_available_yet">Детали пока недоступны</string>
     <string name="repayment">Повторный платеж</string>
     <string name="install_on_android">Установить на Android</string>
     <string name="install_on_ios">Установить на iOS</string>

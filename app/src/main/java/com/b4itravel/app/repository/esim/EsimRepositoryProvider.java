@@ -2,7 +2,7 @@ package com.b4itravel.app.repository.esim;
 
 public class EsimRepositoryProvider {
 
-    private static boolean USE_DUMMY_DATA = true;
+    private static boolean USE_DUMMY_DATA = false;
 
     private static EsimRepository esimRepository;
     private static TopUpRepository topUpRepository;

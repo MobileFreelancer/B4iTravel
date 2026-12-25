@@ -434,6 +434,7 @@ public class AccountActivity extends BaseActivity implements OnResponseListner, 
             SharedPreferences.Editor pre = getPreferences().edit();
             pre.putString(RequestParamUtils.CUSTOMER, "");
             pre.putString(RequestParamUtils.ID, "");
+            pre.remove(RequestParamUtils.AUTH_KEY);
             binding.llWallet.setVisibility(View.GONE);
             binding.tvBalance.setVisibility(View.GONE);
             pre.apply();

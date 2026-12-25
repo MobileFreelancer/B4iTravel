@@ -617,5 +617,7 @@
     <string name="topup_failed_default_msg">Unable to complete top-up purchase.</string>
     <string name="topup_pending_default_msg">Payment processing. Airalo provisioning in progress&#8230;</string>
     <string name="topup_success_default_msg">Top-up package successfully activated on your eSIM!</string>
+    <string name="ready">Ready</string>
+    <string name="details_not_available_yet">Details not available yet</string>
     <string name="repayment">Repayment</string>
 </resources>
