@@ -48,6 +48,12 @@ public class EsimModel implements Serializable {
     @SerializedName("matching_id")
     public String matchingId;
 
+    @SerializedName("install_link_android")
+    public String installLinkAndroid;
+
+    @SerializedName("install_link_ios")
+    public String installLinkIos;
+
     @SerializedName("apn_type")
     public String apnType;
 

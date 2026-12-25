@@ -434,6 +434,7 @@ public class AccountActivity extends BaseActivity implements OnResponseListner, 
             SharedPreferences.Editor pre = getPreferences().edit();
             pre.putString(RequestParamUtils.CUSTOMER, "");
             pre.putString(RequestParamUtils.ID, "");
+            logoutEsimSession();
             pre.remove(RequestParamUtils.AUTH_KEY);
             binding.llWallet.setVisibility(View.GONE);
             binding.tvBalance.setVisibility(View.GONE);
@@ -905,7 +906,8 @@ public class AccountActivity extends BaseActivity implements OnResponseListner, 
         });
 
         binding.tvMyEsim.setOnClickListener(v -> {
-            if (customerId.equals("")) {
+            String authKey = getPreferences().getString(RequestParamUtils.AUTH_KEY, "");
+            if (customerId.equals("") || authKey == null || authKey.isEmpty()) {
                 setLogin();
             } else {
                 Intent intent = new Intent(AccountActivity.this, com.b4itravel.app.activity.esim.MyEsimsActivity.class);
@@ -932,5 +934,26 @@ public class AccountActivity extends BaseActivity implements OnResponseListner, 
             Intent intent = new Intent(AccountActivity.this, RewardsActivity.class);
             startActivity(intent);
         });
+    }
+
+    private void logoutEsimSession() {
+        final String authKey = getPreferences().getString(RequestParamUtils.AUTH_KEY, "");
+        if (authKey == null || authKey.isEmpty()) return;
+        new Thread(() -> {
+            java.net.HttpURLConnection connection = null;
+            try {
+                java.net.URL url = new java.net.URL(new URLS().MAIN_URL + "logout_user");
+                connection = (java.net.HttpURLConnection) url.openConnection();
+                connection.setRequestMethod("POST");
+                connection.setRequestProperty("Accept", "application/json");
+                connection.setRequestProperty("X-B4i-Auth", authKey);
+                connection.setConnectTimeout(15000);
+                connection.setReadTimeout(15000);
+                connection.getResponseCode();
+            } catch (Exception ignored) {
+            } finally {
+                if (connection != null) connection.disconnect();
+            }
+        }).start();
     }
 }

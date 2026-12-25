@@ -9,13 +9,23 @@ import android.widget.Toast;
 import androidx.core.graphics.drawable.DrawableCompat;
 
 import com.b4itravel.app.R;
+import com.b4itravel.app.activity.CartActivity;
 import com.b4itravel.app.databinding.ActivityTopupDetailBinding;
+import com.b4itravel.app.helper.DatabaseHelper;
+import com.b4itravel.app.model.Cart;
+import com.b4itravel.app.model.CategoryList;
 import com.b4itravel.app.model.esim.EsimModel;
 import com.b4itravel.app.model.esim.TopUpPackageModel;
-import com.b4itravel.app.repository.esim.TopUpRepository;
 import com.b4itravel.app.repository.esim.EsimRepositoryProvider;
+import com.b4itravel.app.repository.esim.TopUpRepository;
 import com.b4itravel.app.utils.BaseActivity;
 import com.b4itravel.app.utils.Constant;
+import com.google.gson.Gson;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.util.Locale;
 
 public class TopUpDetailActivity extends BaseActivity {
 
@@ -45,7 +55,6 @@ public class TopUpDetailActivity extends BaseActivity {
         }
 
         if (packageModel == null) {
-            // Default dummy package if navigated directly
             packageModel = new TopUpPackageModel("topup_102", 802, "Top up: 2 GB – 15 days", "2 GB", "15 days", "N/A", "N/A", "$7.00", "$", true);
         }
 
@@ -59,9 +68,8 @@ public class TopUpDetailActivity extends BaseActivity {
         showBackButton();
 
         displayProductDetails();
-        setupQuantityControls();
 
-        binding.btnAddToCart.setOnClickListener(v -> proceedToCheckout());
+        binding.btnAddToCart.setOnClickListener(v -> addTopUpToCart());
     }
 
     private void displayProductDetails() {
@@ -74,13 +82,13 @@ public class TopUpDetailActivity extends BaseActivity {
 
         binding.tvProductTitle.setText(packageModel.packageName);
 
-        binding.tvProductPrice.setText(packageModel.price);
+        binding.tvProductPrice.setText(displayPrice());
         binding.tvProductPrice.setTextColor(secondColor);
 
         binding.tvSummaryData.setText(packageModel.dataAllowance);
         binding.tvSummaryValidity.setText(packageModel.validity);
 
-        binding.tvSummaryTotal.setText(packageModel.price);
+        updateTotalAmount();
         binding.tvSummaryTotal.setTextColor(secondColor);
 
         if (binding.btnAddToCart.getBackground() != null) {
@@ -90,37 +98,104 @@ public class TopUpDetailActivity extends BaseActivity {
         }
     }
 
-    private void setupQuantityControls() {
-        binding.tvQuantity.setText(String.valueOf(quantity));
-
-        binding.ivPlus.setOnClickListener(v -> {
-            quantity++;
-            binding.tvQuantity.setText(String.valueOf(quantity));
-        });
-
-        binding.ivMinus.setOnClickListener(v -> {
-            if (quantity > 1) {
-                quantity--;
-                binding.tvQuantity.setText(String.valueOf(quantity));
-            }
-        });
+    private String displayPrice() {
+        String price = packageModel.price != null ? packageModel.price : "";
+        String currency = packageModel.currency != null ? packageModel.currency : "";
+        if (!currency.isEmpty() && !price.contains(currency) && !price.startsWith("$")) {
+            return price + " " + currency;
+        }
+        return price;
     }
 
-    private void proceedToCheckout() {
-        showProgress("");
-        topUpRepository.prepareTopUpCart(iccid, packageModel.productId, packageModel.packageId, new TopUpRepository.Callback<String>() {
-            @Override
-            public void onSuccess(String checkoutUrl) {
-                dismissProgress();
-                Toast.makeText(TopUpDetailActivity.this, getString(R.string.topup_cart_prepared_successfully), Toast.LENGTH_SHORT).show();
+    private void updateTotalAmount() {
+        binding.tvSummaryTotal.setText(displayTotalPrice());
+    }
 
-                // Launch TopUpStatusActivity
-                Intent intent = new Intent(TopUpDetailActivity.this, TopUpStatusActivity.class);
-                intent.putExtra("order_id", "203761");
-                intent.putExtra("iccid", iccid);
-                intent.putExtra("status", "success");
-                startActivity(intent);
-                finish();
+    private String displayTotalPrice() {
+        double unitPrice = parsePrice(packageModel.price);
+        double total = unitPrice * quantity;
+        String formatted = String.format(Locale.US, "%.2f", total);
+        String original = displayPrice();
+        if (original.startsWith("$")) {
+            return "$" + formatted;
+        }
+        String currency = packageModel.currency != null ? packageModel.currency : "";
+        if (!currency.isEmpty() && !"$".equals(currency)) {
+            return formatted + " " + currency;
+        }
+        return formatted;
+    }
+
+    private double parsePrice(String price) {
+        if (price == null || price.trim().isEmpty()) return 0;
+        String numeric = price.replaceAll("[^0-9.]", "");
+        if (numeric.isEmpty()) return 0;
+        try {
+            return Double.parseDouble(numeric);
+        } catch (NumberFormatException e) {
+            return 0;
+        }
+    }
+
+    private void addTopUpToCart() {
+        showProgress("");
+        final String rawPrice = packageModel.price != null ? packageModel.price.replace("$", "").trim() : "";
+        String selectedCurrency = packageModel.currency != null ? packageModel.currency : "";
+        if ("$".equals(selectedCurrency) || selectedCurrency.isEmpty()) selectedCurrency = "USD";
+        final String currency = selectedCurrency;
+        topUpRepository.prepareTopUpCart(iccid, packageModel.productId, packageModel.packageId, rawPrice, currency, new TopUpRepository.Callback<String>() {
+            @Override
+            public void onSuccess(String response) {
+                dismissProgress();
+                try {
+                    JSONObject obj = new JSONObject(response);
+                    JSONObject checkout = obj.optJSONObject("checkout");
+                    if (checkout == null) {
+                        Toast.makeText(TopUpDetailActivity.this, getString(R.string.something_went_wrong), Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    JSONObject body = checkout.optJSONObject("body");
+                    JSONArray cartItems = body != null ? body.optJSONArray("cart_items") : null;
+                    if (cartItems == null || cartItems.length() == 0) {
+                        Toast.makeText(TopUpDetailActivity.this, getString(R.string.something_went_wrong), Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    JSONObject firstItem = cartItems.getJSONObject(0);
+                    String productId = firstItem.optString("product_id");
+                    JSONObject cartItemData = firstItem.optJSONObject("cart_item_data");
+
+                    JSONObject offer = obj.optJSONObject("offer");
+                    String name = offer != null ? offer.optString("name", packageModel.packageName) : packageModel.packageName;
+                    String price = offer != null ? offer.optString("price", rawPrice) : rawPrice;
+                    String offerCurrency = offer != null ? offer.optString("currency", currency) : currency;
+
+                    CategoryList product = new CategoryList();
+                    product.id = Integer.parseInt(productId);
+                    product.name = name;
+                    product.price = price;
+                    product.priceHtml = price + " " + offerCurrency;
+                    product.type = "simple";
+                    product.inStock = true;
+                    product.averageRating = "";
+                    product.appthumbnail = "";
+
+                    Cart cart = new Cart();
+                    cart.setQuantity(quantity);
+                    cart.setVariation(cartItemData != null ? cartItemData.toString() : "{}");
+                    cart.setProduct(new Gson().toJson(product));
+                    cart.setVariationid(0);
+                    cart.setProductid(productId);
+                    cart.setBuyNow(0);
+                    cart.setManageStock(false);
+
+                    new DatabaseHelper(TopUpDetailActivity.this).addToCart(cart);
+                    Toast.makeText(TopUpDetailActivity.this, getString(R.string.item_added_to_your_cart), Toast.LENGTH_SHORT).show();
+                    Intent intent = new Intent(TopUpDetailActivity.this, CartActivity.class);
+                    intent.putExtra("buynow", 0);
+                    startActivity(intent);
+                } catch (Exception e) {
+                    Toast.makeText(TopUpDetailActivity.this, getString(R.string.something_went_wrong), Toast.LENGTH_SHORT).show();
+                }
             }
 
             @Override

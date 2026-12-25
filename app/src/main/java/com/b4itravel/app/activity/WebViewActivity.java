@@ -177,7 +177,11 @@ public class WebViewActivity extends BaseActivity implements OnResponseListner {
 
                     if (cartList.get(i).getVariation() != null) {
                         JSONObject ob1 = new JSONObject(cartList.get(i).getVariation());
-                        object.put(RequestParamUtils.variation, ob1);
+                        if (ob1.has("b4i_topup")) {
+                            object.put("cart_item_data", ob1);
+                        } else {
+                            object.put(RequestParamUtils.variation, ob1);
+                        }
                     }
                     object.put(RequestParamUtils.variationId, cartList.get(i).getVariationid() + "");
                     jsonArray.put(object);

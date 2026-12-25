@@ -556,7 +556,13 @@
     <string name="install_directly">Install directly on your device</string>
     <string name="install_on_device">INSTALL ON DEVICE</string>
     <string name="copied_to_clipboard">Copied to clipboard</string>
-    <string name="buy_top_up_packages">Buy Top-Up Packages</string>
+    <string name="buy_top_up_packages">Buy Top Up Packages</string>
+    <string name="refresh">Refresh</string>
+    <string name="buy_now_label">Buy Now</string>
+    <string name="data_colon">Data:</string>
+    <string name="validity_colon">Validity:</string>
+    <string name="voice_colon">Voice:</string>
+    <string name="text_colon">Text:</string>
     <string name="purchased_top_up_packages">Purchased Top-Up Packages</string>
     <string name="enter_iccid">Enter ICCID:</string>
     <string name="iccid_find_note">You can find your ICCID in My Account</string>
@@ -595,7 +601,9 @@
     <string name="esim_info_not_available">eSIM information not available.</string>
     <string name="not_available">Not available</string>
     <string name="not_applicable">N/A</string>
+    <string name="not_found">Not found</string>
     <string name="please_enter_iccid">Please enter an ICCID.</string>
+    <string name="iccid_not_found">No eSIM found for this ICCID.</string>
     <string name="please_login_to_view_esims">Please login to view your eSIMs.</string>
     <string name="sim_title_format">SIM #%d</string>
     <string name="data_label_format">Data: %s</string>
@@ -620,4 +628,7 @@
     <string name="ready">Ready</string>
     <string name="details_not_available_yet">Details not available yet</string>
     <string name="repayment">Repayment</string>
+    <string name="url_not_found">URL not found</string>
+    <string name="reload_qr_code">Reload QR code</string>
+    <string name="try_again">Try Again</string>
 </resources>

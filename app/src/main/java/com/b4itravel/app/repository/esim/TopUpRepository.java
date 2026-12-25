@@ -12,7 +12,7 @@ public interface TopUpRepository {
 
     void validateTopUpPackage(String iccid, String packageId, Callback<Boolean> callback);
 
-    void prepareTopUpCart(String iccid, int productId, String packageId, Callback<String> callback);
+    void prepareTopUpCart(String iccid, int productId, String packageId, String price, String currency, Callback<String> callback);
 
     void getTopUpOrderStatus(String orderId, Callback<TopUpOrderModel> callback);
 }

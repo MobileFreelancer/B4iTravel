@@ -176,15 +176,53 @@
                             android:textColor="@color/black"
                             android:textSize="14sp" />
 
-                        <ImageView
-                            android:id="@+id/ivQrCode"
+                        <FrameLayout
                             android:layout_width="@dimen/_140sdp"
                             android:layout_height="@dimen/_140sdp"
                             android:layout_gravity="center_horizontal"
-                            android:layout_marginTop="@dimen/_6sdp"
-                            android:contentDescription="@string/install_with_qr_code"
-                            android:scaleType="fitCenter"
-                            android:src="@drawable/ic_qr_code_placeholder" />
+                            android:layout_marginTop="@dimen/_6sdp">
+
+                            <ImageView
+                                android:id="@+id/ivQrCode"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:contentDescription="@string/install_with_qr_code"
+                                android:scaleType="fitCenter"
+                                android:visibility="invisible" />
+
+                            <ProgressBar
+                                android:id="@+id/pbQrLoading"
+                                android:layout_width="@dimen/_36sdp"
+                                android:layout_height="@dimen/_36sdp"
+                                android:layout_gravity="center"
+                                android:indeterminate="true" />
+
+                            <LinearLayout
+                                android:id="@+id/llQrRetry"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:visibility="gone">
+
+                                <ImageView
+                                    android:id="@+id/ivReloadQr"
+                                    android:layout_width="@dimen/_36sdp"
+                                    android:layout_height="@dimen/_36sdp"
+                                    android:contentDescription="@string/reload_qr_code"
+                                    android:padding="@dimen/_6sdp"
+                                    android:src="@drawable/ic_reload_qr" />
+
+                                <com.b4itravel.app.customview.textview.TextViewRegular
+                                    android:id="@+id/tvQrRetry"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/_4sdp"
+                                    android:text="@string/try_again"
+                                    android:textColor="@color/black"
+                                    android:textSize="12sp" />
+                            </LinearLayout>
+                        </FrameLayout>
 
                         <!-- LPA & Matching ID -->
                         <LinearLayout

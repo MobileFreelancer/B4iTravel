@@ -41,7 +41,8 @@ public class MyEsimsActivity extends BaseActivity {
         customerId = getPreferences().getString(RequestParamUtils.ID, "");
 
         // Section 6: Authentication & Guest check
-        if (customerId == null || customerId.isEmpty()) {
+        String authKey = getPreferences().getString(RequestParamUtils.AUTH_KEY, "");
+        if (customerId == null || customerId.isEmpty() || authKey == null || authKey.isEmpty()) {
             Toast.makeText(this, getString(R.string.please_login_to_view_esims), Toast.LENGTH_SHORT).show();
             Intent intent = new Intent(this, LogInActivity.class);
             startActivity(intent);
@@ -88,6 +89,10 @@ public class MyEsimsActivity extends BaseActivity {
                 binding.swipeRefreshLayout.setRefreshing(false);
                 binding.llEmptyState.setVisibility(View.VISIBLE);
                 Toast.makeText(MyEsimsActivity.this, errorMessage, Toast.LENGTH_SHORT).show();
+                if ("b4i_auth_required".equals(errorCode)) {
+                    startActivity(new Intent(MyEsimsActivity.this, LogInActivity.class));
+                    finish();
+                }
             }
         });
     }

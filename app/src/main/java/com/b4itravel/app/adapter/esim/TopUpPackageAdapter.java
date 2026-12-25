@@ -21,6 +21,7 @@ import com.b4itravel.app.utils.Constant;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class TopUpPackageAdapter extends RecyclerView.Adapter<TopUpPackageAdapter.TopUpViewHolder> {
 
@@ -51,16 +52,11 @@ public class TopUpPackageAdapter extends RecyclerView.Adapter<TopUpPackageAdapte
 
         int secondColor = Color.parseColor(((BaseActivity) activity).getPreferences().getString(Constant.SECOND_COLOR, Constant.SECONDARY_COLOR));
 
-        if (holder.vTopAccentBar != null) {
-            holder.vTopAccentBar.setBackgroundColor(secondColor);
-        }
-
-        holder.tvTopUpData.setText(pkg.dataAllowance);
-        holder.tvTopUpValidity.setText(pkg.validity);
-        holder.tvTopUpVoice.setText(pkg.voice != null ? pkg.voice : activity.getString(R.string.not_applicable));
-        holder.tvTopUpText.setText(pkg.text != null ? pkg.text : activity.getString(R.string.not_applicable));
-        holder.tvTopUpPrice.setText(pkg.price);
-        holder.tvTopUpPrice.setTextColor(secondColor);
+        holder.tvTopUpData.setText(pkg.dataAllowance != null ? pkg.dataAllowance : "N/A");
+        holder.tvTopUpValidity.setText(pkg.validity != null ? pkg.validity : "N/A");
+        holder.tvTopUpVoice.setText(pkg.voice != null ? pkg.voice : "N/A");
+        holder.tvTopUpText.setText(pkg.text != null ? pkg.text : "N/A");
+        holder.tvTopUpPrice.setText(formatPrice(pkg));
 
         if (holder.btnBuyNow.getBackground() != null) {
             Drawable wrapped = DrawableCompat.wrap(holder.btnBuyNow.getBackground().mutate());
@@ -74,6 +70,24 @@ public class TopUpPackageAdapter extends RecyclerView.Adapter<TopUpPackageAdapte
             intent.putExtra("iccid", targetIccid);
             activity.startActivity(intent);
         });
+    }
+
+    private String formatPrice(TopUpPackageModel pkg) {
+        String price = pkg.price != null ? pkg.price.trim() : "";
+        String currency = pkg.currency != null ? pkg.currency.trim() : "";
+        if (price.startsWith("$")) {
+            return price;
+        }
+        try {
+            double amount = Double.parseDouble(price.replaceAll("[^0-9.]", ""));
+            String formatted = String.format(Locale.US, "%.2f", amount);
+            if (currency.isEmpty() || "USD".equalsIgnoreCase(currency) || "$".equals(currency)) {
+                return "$" + formatted;
+            }
+            return formatted + " " + currency;
+        } catch (Exception e) {
+            return price;
+        }
     }
 
     @Override

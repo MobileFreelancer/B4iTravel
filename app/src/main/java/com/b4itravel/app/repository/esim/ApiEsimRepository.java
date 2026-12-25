@@ -22,6 +22,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.net.URLEncoder;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -50,6 +51,24 @@ public class ApiEsimRepository implements EsimRepository {
             SharedPreferences prefs = context.getSharedPreferences(Constant.MyPREFERENCES, Context.MODE_PRIVATE);
             prefs.edit().remove(RequestParamUtils.AUTH_KEY).apply();
         }
+    }
+
+    private String getSelectedCurrency() {
+        Context context = MyApplication.getContext();
+        if (context != null) {
+            SharedPreferences prefs = context.getSharedPreferences(Constant.MyPREFERENCES, Context.MODE_PRIVATE);
+            String currencyText = prefs.getString(RequestParamUtils.CurrencyText, "");
+            if (currencyText != null && currencyText.contains("currency=")) {
+                String currency = currencyText.substring(currencyText.indexOf("currency=") + "currency=".length()).trim();
+                int amp = currency.indexOf('&');
+                if (amp >= 0) currency = currency.substring(0, amp);
+                if (!currency.isEmpty()) return currency;
+            }
+        }
+        if (Constant.CURRENCYCODE != null && !Constant.CURRENCYCODE.trim().isEmpty()) {
+            return Constant.CURRENCYCODE.trim();
+        }
+        return "USD";
     }
 
     private interface NetworkCallback {
@@ -187,18 +206,23 @@ public class ApiEsimRepository implements EsimRepository {
                     JSONObject obj = new JSONObject(response);
                     EsimModel esim = new EsimModel();
                     esim.id = obj.optString("ref");
-                    esim.iccid = obj.optString("iccid", obj.optString("ref"));
+                    esim.iccid = obj.isNull("iccid") ? null : obj.optString("iccid", null);
                     esim.orderId = obj.optString("order_number", obj.optString("order_id"));
                     esim.orderDate = obj.optString("order_date");
                     esim.packageName = obj.optString("plan");
-                    esim.qrCodeUrl = obj.optString("qr_code_url");
-                    esim.lpa = obj.optString("lpa");
-                    esim.matchingId = obj.optString("matching_id");
+                    esim.qrCodeUrl = nullableText(obj, "qr_code_url");
+                    esim.lpa = nullableText(obj, "lpa");
+                    esim.matchingId = nullableText(obj, "matching_id");
+                    if (obj.has("install_links") && !obj.isNull("install_links")) {
+                        JSONObject links = obj.getJSONObject("install_links");
+                        esim.installLinkAndroid = nullableText(links, "android");
+                        esim.installLinkIos = nullableText(links, "ios");
+                    }
 
                     if (obj.has("apn") && !obj.isNull("apn")) {
                         JSONObject apnObj = obj.getJSONObject("apn");
-                        esim.apnType = apnObj.optString("type");
-                        esim.apnValue = apnObj.optString("value");
+                        esim.apnType = nullableText(apnObj, "type");
+                        esim.apnValue = nullableText(apnObj, "value");
                     }
 
                     if (obj.has("operator") && !obj.isNull("operator")) {
@@ -263,23 +287,31 @@ public class ApiEsimRepository implements EsimRepository {
                     EsimUsageModel usage = new EsimUsageModel();
                     usage.iccid = obj.optString("ref");
                     usage.packageStatus = obj.optString("status");
-                    usage.expiryDate = obj.optString("expires_at", "N/A");
+                    usage.expiryDate = nullableText(obj, "expires_at");
                     usage.lastUpdated = obj.optString("fetched_at", "Just now");
 
                     if (obj.has("data") && !obj.isNull("data")) {
                         JSONObject dataObj = obj.getJSONObject("data");
-                        double remMb = dataObj.optDouble("remaining", 0);
-                        double usedMb = dataObj.optDouble("used", 0);
-                        double totMb = dataObj.optDouble("total", 0);
-
-                        usage.remainingData = String.format(Locale.US, "%.2f GB", remMb / 1024.0);
-                        usage.usedData = String.format(Locale.US, "%.2f GB", usedMb / 1024.0);
-                        usage.totalData = String.format(Locale.US, "%.2f GB", totMb / 1024.0);
+                        usage.remainingData = formatUsageNumber(dataObj, "remaining");
+                        usage.usedData = formatUsageNumber(dataObj, "used");
+                        usage.totalData = formatUsageNumber(dataObj, "total");
                     }
 
-                    boolean isVoiceNull = obj.isNull("voice");
-                    boolean isSmsNull = obj.isNull("sms");
+                    boolean isVoiceNull = !obj.has("voice") || obj.isNull("voice");
+                    boolean isSmsNull = !obj.has("sms") || obj.isNull("sms");
                     usage.isDataOnly = isVoiceNull && isSmsNull;
+                    if (!isVoiceNull) {
+                        JSONObject voiceObj = obj.getJSONObject("voice");
+                        usage.remainingVoice = formatUsageNumber(voiceObj, "remaining");
+                        usage.usedVoice = formatUsageNumber(voiceObj, "used");
+                        usage.totalVoice = formatUsageNumber(voiceObj, "total");
+                    }
+                    if (!isSmsNull) {
+                        JSONObject smsObj = obj.getJSONObject("sms");
+                        usage.remainingText = formatUsageNumber(smsObj, "remaining");
+                        usage.usedText = formatUsageNumber(smsObj, "used");
+                        usage.totalText = formatUsageNumber(smsObj, "total");
+                    }
 
                     callback.onSuccess(usage);
                 } catch (Exception e) {
@@ -296,7 +328,14 @@ public class ApiEsimRepository implements EsimRepository {
 
     @Override
     public void getTopUpPackages(String ref, Callback<List<TopUpPackageModel>> callback) {
-        sendGetRequest("esims/" + ref + "/topups", new NetworkCallback() {
+        String currency = getSelectedCurrency();
+        String endpoint = "esims/" + ref + "/topups";
+        try {
+            endpoint += "?currency=" + URLEncoder.encode(currency, "UTF-8");
+        } catch (Exception ignored) {
+            endpoint += "?currency=" + currency;
+        }
+        sendGetRequest(endpoint, new NetworkCallback() {
             @Override
             public void onSuccess(String response) {
                 try {
@@ -308,17 +347,18 @@ public class ApiEsimRepository implements EsimRepository {
                             JSONObject offer = offersArray.getJSONObject(i);
                             String pkgId = offer.optString("package_id");
                             String name = offer.optString("name");
-                            String validity = offer.optString("validity_days") + " days";
-                            String price = "$" + offer.optString("price");
+                            String validity = offer.optString("validity_days") + " Days";
+                            String price = offer.optString("price");
+                            String currency = offer.optString("currency", "");
 
                             String data = "N/A";
                             if (offer.has("data") && !offer.isNull("data")) {
                                 JSONObject dataObj = offer.getJSONObject("data");
                                 double mb = dataObj.optDouble("amount", 0);
-                                data = (mb >= 1024) ? String.format(Locale.US, "%.0f GB", mb / 1024.0) : (int) mb + " MB";
+                                data = mb == Math.rint(mb) ? String.valueOf((int) mb) : String.format(Locale.US, "%.2f", mb);
                             }
 
-                            packages.add(new TopUpPackageModel(pkgId, 800 + i, name, data, validity, "N/A", "N/A", price, "$", true));
+                            packages.add(new TopUpPackageModel(pkgId, 800 + i, name, data, validity, "N/A", "N/A", price, currency, true));
                         }
                     }
                     callback.onSuccess(packages);
@@ -337,5 +377,30 @@ public class ApiEsimRepository implements EsimRepository {
     @Override
     public void getPurchasedTopUps(String ref, Callback<List<PurchasedTopUpModel>> callback) {
         mainHandler.post(() -> callback.onSuccess(new ArrayList<>()));
+    }
+
+    private static String nullableText(JSONObject obj, String key) {
+        if (obj == null || !obj.has(key) || obj.isNull(key)) return null;
+        String value = obj.optString(key, null);
+        if (value == null || value.isEmpty() || "null".equals(value)) return null;
+        return value;
+    }
+
+    private static String formatUsageNumber(JSONObject obj, String key) {
+        if (obj == null || !obj.has(key) || obj.isNull(key)) return null;
+        double value = obj.optDouble(key, 0);
+        if (Math.abs(value - Math.rint(value)) < 0.001) {
+            return String.valueOf((int) Math.rint(value));
+        }
+        return String.format(Locale.US, "%.2f", value);
+    }
+
+    private static String formatAllowance(JSONObject obj, String key, String suffix) {
+        if (obj == null || !obj.has(key) || obj.isNull(key)) return null;
+        double value = obj.optDouble(key);
+        if (Math.abs(value - Math.rint(value)) < 0.001) {
+            return ((int) Math.rint(value)) + suffix;
+        }
+        return String.format(Locale.US, "%.2f", value) + suffix;
     }
 }

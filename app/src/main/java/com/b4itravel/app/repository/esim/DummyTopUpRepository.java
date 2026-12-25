@@ -22,7 +22,7 @@ public class DummyTopUpRepository implements TopUpRepository {
     }
 
     @Override
-    public void prepareTopUpCart(String iccid, int productId, String packageId, Callback<String> callback) {
+    public void prepareTopUpCart(String iccid, int productId, String packageId, String price, String currency, Callback<String> callback) {
         handler.postDelayed(() -> {
             // Returns checkout URL or Cart confirmation identifier
             String dummyCheckoutUrl = "https://b4i.travel/checkout/?add-to-cart=" + productId + "&iccid=" + iccid + "&package_id=" + packageId;

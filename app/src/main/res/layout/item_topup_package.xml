@@ -4,99 +4,140 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="@dimen/_4sdp"
-    app:cardBackgroundColor="@color/white"
-    app:cardCornerRadius="@dimen/_7sdp"
-    app:cardElevation="2dp">
+    app:cardBackgroundColor="#333333"
+    app:cardCornerRadius="@dimen/_8sdp"
+    app:cardElevation="0dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:padding="@dimen/_10sdp">
 
-        <!-- Top Colored Header Accent Bar -->
         <View
             android:id="@+id/vTopAccentBar"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/_4sdp" />
+            android:layout_height="0dp"
+            android:visibility="gone" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="@dimen/_8sdp">
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-            <!-- Data Allowance -->
-            <com.b4itravel.app.customview.textview.TextViewBold
-                android:id="@+id/tvTopUpData"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:textColor="@color/black"
-                android:textSize="15sp" />
-
-            <!-- Validity -->
             <com.b4itravel.app.customview.textview.TextViewRegular
-                android:id="@+id/tvTopUpValidity"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_2sdp"
-                android:gravity="center"
-                android:textColor="@color/gray"
+                android:layout_weight="1"
+                android:text="@string/data_colon"
+                android:textColor="@color/white"
                 android:textSize="12sp" />
 
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginVertical="@dimen/_6sdp"
-                android:background="@color/line_gray" />
-
-            <!-- Voice & Text info -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <com.b4itravel.app.customview.textview.TextViewLight
-                    android:id="@+id/tvTopUpVoice"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:gravity="start"
-                    android:textColor="@color/gray_dark_main"
-                    android:textSize="11sp" />
-
-                <com.b4itravel.app.customview.textview.TextViewLight
-                    android:id="@+id/tvTopUpText"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:gravity="end"
-                    android:textColor="@color/gray_dark_main"
-                    android:textSize="11sp" />
-            </LinearLayout>
-
-            <!-- Price -->
             <com.b4itravel.app.customview.textview.TextViewBold
-                android:id="@+id/tvTopUpPrice"
-                android:layout_width="match_parent"
+                android:id="@+id/tvTopUpData"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_6sdp"
-                android:gravity="center"
-                android:textColor="@color/black"
-                android:textSize="16sp" />
-
-            <!-- Buy Now Button -->
-            <com.b4itravel.app.customview.textview.TextViewRegular
-                android:id="@+id/btnBuyNow"
-                style="@style/txt_white_small"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_6sdp"
-                android:background="@drawable/primary_round_button"
-                android:gravity="center"
-                android:paddingVertical="@dimen/_6sdp"
-                android:text="@string/buy_now" />
-
+                android:textColor="@color/white"
+                android:textSize="12sp" />
         </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_4sdp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.b4itravel.app.customview.textview.TextViewRegular
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/validity_colon"
+                android:textColor="@color/white"
+                android:textSize="12sp" />
+
+            <com.b4itravel.app.customview.textview.TextViewBold
+                android:id="@+id/tvTopUpValidity"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/white"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_4sdp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.b4itravel.app.customview.textview.TextViewRegular
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/voice_colon"
+                android:textColor="@color/white"
+                android:textSize="12sp" />
+
+            <com.b4itravel.app.customview.textview.TextViewBold
+                android:id="@+id/tvTopUpVoice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/white"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_4sdp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.b4itravel.app.customview.textview.TextViewRegular
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/text_colon"
+                android:textColor="@color/white"
+                android:textSize="12sp" />
+
+            <com.b4itravel.app.customview.textview.TextViewBold
+                android:id="@+id/tvTopUpText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/white"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <com.b4itravel.app.customview.textview.TextViewBold
+            android:id="@+id/tvTopUpPrice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:gravity="center"
+            android:textColor="@color/white"
+            android:textSize="16sp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:background="#33FFFFFF" />
+
+        <com.b4itravel.app.customview.textview.TextViewRegular
+            android:id="@+id/btnBuyNow"
+            style="@style/txt_white_small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:background="@drawable/primary_round_button"
+            android:gravity="center"
+            android:minWidth="@dimen/_80sdp"
+            android:paddingHorizontal="@dimen/_14sdp"
+            android:paddingVertical="@dimen/_6sdp"
+            android:text="@string/buy_now_label" />
     </LinearLayout>
 </androidx.cardview.widget.CardView>

@@ -78,10 +78,10 @@ public class InnerEsimAdapter extends RecyclerView.Adapter<InnerEsimAdapter.Esim
         }
 
         if (esim.isTopUpEligible) {
-            holder.tvStatusBadge.setText(activity.getString(R.string.ready));
-            holder.tvStatusBadge.setBackgroundColor(ContextCompat.getColor(activity, R.color.green));
+            holder.tvStatusBadge.setVisibility(View.GONE);
             holder.btnCheckBalance.setVisibility(View.VISIBLE);
         } else {
+            holder.tvStatusBadge.setVisibility(View.VISIBLE);
             holder.tvStatusBadge.setText(activity.getString(R.string.details_not_available_yet));
             holder.tvStatusBadge.setBackgroundColor(ContextCompat.getColor(activity, R.color.gray_dark));
             holder.btnCheckBalance.setVisibility(View.GONE);
@@ -107,7 +107,7 @@ public class InnerEsimAdapter extends RecyclerView.Adapter<InnerEsimAdapter.Esim
         // Check Balance Click
         holder.btnCheckBalance.setOnClickListener(v -> {
             Intent intent = new Intent(activity, EsimUsageActivity.class);
-            intent.putExtra("iccid", esim.iccid);
+            intent.putExtra("iccid", esim.id);
             activity.startActivity(intent);
         });
 
@@ -115,7 +115,7 @@ public class InnerEsimAdapter extends RecyclerView.Adapter<InnerEsimAdapter.Esim
         holder.btnViewDetails.setOnClickListener(v -> {
             Intent intent = new Intent(activity, EsimDetailActivity.class);
             intent.putExtra("esim", esim);
-            intent.putExtra("iccid", esim.iccid);
+            intent.putExtra("iccid", esim.id);
             activity.startActivity(intent);
         });
 
@@ -124,7 +124,7 @@ public class InnerEsimAdapter extends RecyclerView.Adapter<InnerEsimAdapter.Esim
             holder.btnTopUp.setVisibility(View.VISIBLE);
             holder.btnTopUp.setOnClickListener(v -> {
                 Intent intent = new Intent(activity, TopUpDetailActivity.class);
-                intent.putExtra("iccid", esim.iccid);
+                intent.putExtra("iccid", esim.id);
                 intent.putExtra("esim", esim);
                 activity.startActivity(intent);
             });

@@ -6,7 +6,10 @@ import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
+import android.net.Uri;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
 import android.widget.Toast;
 
@@ -23,6 +26,10 @@ import com.b4itravel.app.repository.esim.EsimRepositoryProvider;
 import com.b4itravel.app.utils.BaseActivity;
 import com.b4itravel.app.utils.Constant;
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.DataSource;
+import com.bumptech.glide.load.engine.GlideException;
+import com.bumptech.glide.request.RequestListener;
+import com.bumptech.glide.request.target.Target;
 
 import java.util.List;
 
@@ -33,6 +40,11 @@ public class EsimDetailActivity extends BaseActivity {
     private EsimModel esimModel;
     private PurchasedTopUpAdapter purchasedTopUpAdapter;
     private String iccid = "";
+    private final Handler qrHandler = new Handler(Looper.getMainLooper());
+    private Runnable qrTimeoutRunnable;
+    private String currentQrUrl;
+    private String detailRef;
+    private boolean detailsLoaded;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -46,6 +58,7 @@ public class EsimDetailActivity extends BaseActivity {
         showBackButton();
 
         esimRepository = EsimRepositoryProvider.getEsimRepository();
+        binding.llQrRetry.setOnClickListener(v -> retryQrCode());
 
         if (getIntent().hasExtra("esim")) {
             esimModel = (EsimModel) getIntent().getSerializableExtra("esim");
@@ -58,9 +71,11 @@ public class EsimDetailActivity extends BaseActivity {
             displayEsimDetails(esimModel);
             String targetRef = esimModel.id != null ? esimModel.id : esimModel.iccid;
             if (targetRef != null && !targetRef.isEmpty()) {
+                detailRef = targetRef;
                 loadEsimDetailsByIccid(targetRef);
             }
         } else if (iccid != null && !iccid.isEmpty()) {
+            detailRef = iccid;
             loadEsimDetailsByIccid(iccid);
         } else {
             Toast.makeText(this, getString(R.string.esim_info_not_available), Toast.LENGTH_SHORT).show();
@@ -73,12 +88,16 @@ public class EsimDetailActivity extends BaseActivity {
             @Override
             public void onSuccess(EsimModel result) {
                 esimModel = result;
+                detailsLoaded = true;
                 displayEsimDetails(result);
             }
 
             @Override
             public void onError(String errorMessage, String errorCode) {
                 Toast.makeText(EsimDetailActivity.this, errorMessage, Toast.LENGTH_SHORT).show();
+                if (!detailsLoaded) {
+                    showQrRetry();
+                }
             }
         });
     }
@@ -93,7 +112,7 @@ public class EsimDetailActivity extends BaseActivity {
         binding.tvDetailIccid.setTextColor(secondColor);
         binding.tvLpa.setText(esim.lpa != null ? esim.lpa : getString(R.string.not_available));
         binding.tvMatchingId.setText(esim.matchingId != null ? esim.matchingId : getString(R.string.not_available));
-        binding.tvApnValue.setText(esim.apnValue != null ? esim.apnValue : getString(R.string.not_available));
+        binding.tvApnValue.setText(isMissingValue(esim.apnValue) ? "--" : esim.apnValue);
 
         // Copy icon tinting
         binding.ivCopyIccid.setColorFilter(secondColor);
@@ -123,12 +142,7 @@ public class EsimDetailActivity extends BaseActivity {
             binding.btnBottomTopUp.setBackground(wrapped);
         }
 
-        // QR Code Image
-        if (esim.qrCodeUrl != null && !esim.qrCodeUrl.isEmpty()) {
-            Glide.with(this).load(esim.qrCodeUrl).placeholder(R.drawable.ic_qr_code_placeholder).into(binding.ivQrCode);
-        } else {
-            binding.ivQrCode.setImageResource(R.drawable.ic_qr_code_placeholder);
-        }
+        loadQrCode(esim.qrCodeUrl);
 
         // Operator Info
         if (esim.operatorInfo != null) {
@@ -170,30 +184,32 @@ public class EsimDetailActivity extends BaseActivity {
         binding.ivCopyIccid.setOnClickListener(v -> copyToClipboard("ICCID", esim.iccid));
         binding.ivCopyLpa.setOnClickListener(v -> copyToClipboard("LPA", esim.lpa));
         binding.ivCopyMatchingId.setOnClickListener(v -> copyToClipboard("Matching ID", esim.matchingId));
-        binding.ivCopyApn.setOnClickListener(v -> copyToClipboard("APN Value", esim.apnValue));
+        binding.ivCopyApn.setOnClickListener(v -> {
+            if (isMissingValue(esim.apnValue)) return;
+            copyToClipboard("APN Value", esim.apnValue);
+        });
 
         // Check Balance Click
         binding.btnCheckBalance.setOnClickListener(v -> {
             Intent intent = new Intent(this, EsimUsageActivity.class);
-            intent.putExtra("iccid", esim.iccid);
+            intent.putExtra("iccid", esim.id);
+            if (esim.iccid != null && !esim.iccid.trim().isEmpty()
+                    && !"null".equalsIgnoreCase(esim.iccid.trim())
+                    && !esim.iccid.equals(esim.id)) {
+                intent.putExtra("real_iccid", esim.iccid);
+            }
             startActivity(intent);
         });
 
-        // Separate Installation Buttons: Android & iOS
-        binding.btnInstallAndroid.setOnClickListener(v ->
-                Toast.makeText(this, getString(R.string.install_on_android) + ": " + getString(R.string.direct_install_note), Toast.LENGTH_LONG).show()
-        );
-
-        binding.btnInstallIos.setOnClickListener(v ->
-                Toast.makeText(this, getString(R.string.install_on_ios) + ": " + getString(R.string.direct_install_note), Toast.LENGTH_LONG).show()
-        );
+        binding.btnInstallAndroid.setOnClickListener(v -> openInstallUrl(esim.installLinkAndroid));
+        binding.btnInstallIos.setOnClickListener(v -> openInstallUrl(esim.installLinkIos));
 
         // Top Up Button
         if (esim.isTopUpEligible) {
             binding.btnBottomTopUp.setVisibility(View.VISIBLE);
             binding.btnBottomTopUp.setOnClickListener(v -> {
                 Intent intent = new Intent(this, TopUpDetailActivity.class);
-                intent.putExtra("iccid", esim.iccid);
+                intent.putExtra("iccid", esim.id);
                 intent.putExtra("esim", esim);
                 startActivity(intent);
             });
@@ -229,6 +245,93 @@ public class EsimDetailActivity extends BaseActivity {
                 binding.rvPurchasedTopUps.setVisibility(View.GONE);
             }
         });
+    }
+
+    private void openInstallUrl(String url) {
+        if (url == null || url.trim().isEmpty() || "null".equalsIgnoreCase(url.trim())) {
+            Toast.makeText(this, getString(R.string.url_not_found), Toast.LENGTH_SHORT).show();
+            return;
+        }
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url.trim())));
+        } catch (Exception e) {
+            Toast.makeText(this, getString(R.string.url_not_found), Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void retryQrCode() {
+        if (!detailsLoaded && detailRef != null && !detailRef.isEmpty()) {
+            showQrLoading();
+            loadEsimDetailsByIccid(detailRef);
+            return;
+        }
+        loadQrCode(currentQrUrl);
+    }
+
+    private void loadQrCode(String qrUrl) {
+        currentQrUrl = qrUrl;
+        if (qrTimeoutRunnable != null) qrHandler.removeCallbacks(qrTimeoutRunnable);
+        Glide.with(this).clear(binding.ivQrCode);
+        showQrLoading();
+
+        if (qrUrl == null || qrUrl.trim().isEmpty() || "null".equalsIgnoreCase(qrUrl.trim())) {
+            if (detailsLoaded) {
+                showQrRetry();
+            }
+            return;
+        }
+
+        qrTimeoutRunnable = this::showQrRetry;
+        qrHandler.postDelayed(qrTimeoutRunnable, 30000);
+
+        Glide.with(this)
+                .load(qrUrl)
+                .listener(new RequestListener<Drawable>() {
+                    @Override
+                    public boolean onLoadFailed(GlideException e, Object model, Target<Drawable> target, boolean isFirstResource) {
+                        qrHandler.removeCallbacks(qrTimeoutRunnable);
+                        showQrRetry();
+                        return false;
+                    }
+
+                    @Override
+                    public boolean onResourceReady(Drawable resource, Object model, Target<Drawable> target, DataSource dataSource, boolean isFirstResource) {
+                        qrHandler.removeCallbacks(qrTimeoutRunnable);
+                        showQrImage();
+                        return false;
+                    }
+                })
+                .into(binding.ivQrCode);
+    }
+
+    private void showQrLoading() {
+        binding.ivQrCode.setVisibility(View.INVISIBLE);
+        binding.ivQrCode.setImageDrawable(null);
+        binding.pbQrLoading.setVisibility(View.VISIBLE);
+        binding.llQrRetry.setVisibility(View.GONE);
+    }
+
+    private void showQrImage() {
+        binding.pbQrLoading.setVisibility(View.GONE);
+        binding.llQrRetry.setVisibility(View.GONE);
+        binding.ivQrCode.setVisibility(View.VISIBLE);
+    }
+
+    private void showQrRetry() {
+        binding.ivQrCode.setVisibility(View.INVISIBLE);
+        binding.ivQrCode.setImageDrawable(null);
+        binding.pbQrLoading.setVisibility(View.GONE);
+        binding.llQrRetry.setVisibility(View.VISIBLE);
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (qrTimeoutRunnable != null) qrHandler.removeCallbacks(qrTimeoutRunnable);
+        super.onDestroy();
+    }
+
+    private boolean isMissingValue(String value) {
+        return value == null || value.trim().isEmpty() || "null".equalsIgnoreCase(value.trim());
     }
 
     private void copyToClipboard(String label, String value) {

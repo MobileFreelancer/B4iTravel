@@ -150,24 +150,61 @@ public class SignUpActivity extends BaseActivity implements OnResponseListner {
                                 pre.putString(RequestParamUtils.CUSTOMER, "");
                                 pre.putString(RequestParamUtils.ID, loginRider.user.id + "");
                                 pre.putString(RequestParamUtils.PASSWORD, binding.etPass.getText().toString());
-                                if (loginRider.cookie != null && !loginRider.cookie.isEmpty()) {
-                                    pre.putString(RequestParamUtils.AUTH_KEY, loginRider.cookie);
-                                }
                                 pre.apply();
-
-                                new SyncWishList(SignUpActivity.this).syncWishList(getPreferences().getString(RequestParamUtils.ID, ""), false);
-                                finish();
+                                loginAfterRegistration();
                             } else {
+                                dismissProgress();
                                 Toast.makeText(getApplicationContext(), R.string.enter_proper_detail, Toast.LENGTH_SHORT).show();
                             }
                         });
                     }
-                    dismissProgress();
+                    if (status.equals("error")) {
+                        dismissProgress();
+                    }
                 } catch (Exception e) {
+                    dismissProgress();
                     Log.e(methodName + "Gson Exception is ", e.getMessage());
                     Toast.makeText(getApplicationContext(), R.string.something_went_wrong, Toast.LENGTH_SHORT).show();
                 }
             }
+        } else if (methodName.equals(RequestParamUtils.login)) {
+            dismissProgress();
+            if (response != null && response.length() > 0) {
+                try {
+                    JSONObject jsonObj = new JSONObject(response);
+                    if ("success".equals(jsonObj.optString("status"))) {
+                        final LogIn loginRider = new Gson().fromJson(response, new TypeToken<LogIn>() {}.getType());
+                        SharedPreferences.Editor pre = getPreferences().edit();
+                        if (loginRider.cookie != null && !loginRider.cookie.isEmpty()) {
+                            pre.putString(RequestParamUtils.AUTH_KEY, loginRider.cookie);
+                        }
+                        if (loginRider.user != null) {
+                            pre.putString(RequestParamUtils.ID, loginRider.user.id + "");
+                        }
+                        pre.apply();
+                    }
+                } catch (Exception e) {
+                    Log.e(methodName + "Gson Exception is ", e.getMessage());
+                }
+            }
+            new SyncWishList(SignUpActivity.this).syncWishList(getPreferences().getString(RequestParamUtils.ID, ""), false);
+            finish();
+        }
+    }
+
+    private void loginAfterRegistration() {
+        PostApi postApi = new PostApi(this, RequestParamUtils.login, this, getlanuage());
+        try {
+            JSONObject object = new JSONObject();
+            object.put(RequestParamUtils.email, binding.etEmail.getText().toString());
+            object.put(RequestParamUtils.PASSWORD, binding.etPass.getText().toString());
+            object.put(RequestParamUtils.deviceType, "2");
+            String token = getPreferences().getString(RequestParamUtils.NOTIFICATION_TOKEN, "");
+            object.put(RequestParamUtils.deviceToken, token);
+            postApi.callPostApi(new URLS().LOGIN, object.toString());
+        } catch (JSONException e) {
+            dismissProgress();
+            finish();
         }
     }
 }

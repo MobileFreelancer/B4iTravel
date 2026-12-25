@@ -116,20 +116,18 @@ public class ApiTopUpRepository implements TopUpRepository {
     }
 
     @Override
-    public void prepareTopUpCart(String ref, int productId, String packageId, Callback<String> callback) {
+    public void prepareTopUpCart(String ref, int productId, String packageId, String price, String currency, Callback<String> callback) {
         try {
             JSONObject body = new JSONObject();
             body.put("package_id", packageId);
-            sendPostRequest("esims/" + ref + "/topups/cart", body.toString(), new NetworkCallback() {
+            body.put("price", price);
+            body.put("currency", currency);
+            String endpoint = "esims/" + ref + "/topups/cart";
+            if (currency != null && !currency.isEmpty()) endpoint += "?currency=" + currency;
+            sendPostRequest(endpoint, body.toString(), new NetworkCallback() {
                 @Override
                 public void onSuccess(String response) {
-                    try {
-                        JSONObject obj = new JSONObject(response);
-                        String checkoutUrl = obj.optString("checkout_url", "");
-                        callback.onSuccess(checkoutUrl);
-                    } catch (Exception e) {
-                        callback.onSuccess(response);
-                    }
+                    callback.onSuccess(response);
                 }
 
                 @Override
